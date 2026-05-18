@@ -9,6 +9,9 @@
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="/sanitizer.js"></script>
+<script src="/secure-storage.js"></script>
+<script src="/data-model.js"></script>
+<script src="/auth.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -425,12 +428,26 @@ const Landing = ({ setPage }) => {
               <p style={{fontSize:13,lineHeight:1.7,maxWidth:260}}>TCC AI Voice Desk by The Consulting Crew. Compliance, taxation and digital growth for Indian MSMEs. Since 2019, Jaipur.</p>
               <p style={{fontSize:12,lineHeight:1.7,maxWidth:260,marginTop:10,color:"rgba(255,255,255,0.4)"}}>Operated by Paise Ki Pathshala Pvt Ltd<br/>CIN U69200RJ2026PTC111856<br/>GSTIN 08ABJCP7313N1ZD</p>
             </div>
-            {[["Product",["Features","Pricing","Integrations","Changelog"]],
-              ["Company",["About","Blog","Careers","Contact"]],
-              ["Legal",["Privacy","Terms","Refund Policy"]]].map(([cat,links])=>(
+            {[
+              ["Product", [
+                {label:"Features", href:"#/"}, {label:"Pricing", href:"#/"},
+                {label:"Integrations", href:"#/"}, {label:"Changelog", href:"#/"}
+              ]],
+              ["Company", [
+                {label:"About", href:"#/"}, {label:"Blog", href:"#/"},
+                {label:"Careers", href:"#/"}, {label:"Contact", href:"mailto:info@consultingcrew.in"}
+              ]],
+              ["Legal", [
+                {label:"Privacy Policy", href:"/privacy.html"},
+                {label:"Terms of Service", href:"/terms.html"},
+                {label:"Refund Policy", href:"/terms.html#6-refunds"}
+              ]]
+            ].map(([cat,links])=>(
               <div key={cat}>
                 <div style={{color:"white",fontWeight:700,marginBottom:12,fontSize:13}}>{cat}</div>
-                {links.map(l=><div key={l} style={{fontSize:13,marginBottom:8,cursor:"pointer"}} className="hover:text-white transition-colors">{l}</div>)}
+                {links.map(l=>(
+                  <a key={l.label} href={l.href} style={{fontSize:13,marginBottom:8,display:"block",color:"inherit",textDecoration:"none"}} className="hover:text-white transition-colors">{l.label}</a>
+                ))}
               </div>
             ))}
             <div>
@@ -443,6 +460,12 @@ const Landing = ({ setPage }) => {
                 <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" style={{fontSize:13,marginBottom:8,display:"block",color:"inherit",textDecoration:"none"}} className="hover:text-white transition-colors">{l.label}</a>
               ))}
             </div>
+          </div>
+          <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",paddingTop:20,marginBottom:16,display:"flex",flexWrap:"wrap",gap:14,alignItems:"center",justifyContent:"center",fontSize:12,color:"rgba(255,255,255,0.65)"}}>
+            <span style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(34,197,94,0.12)",border:"1px solid rgba(34,197,94,0.35)",color:"#86efac",padding:"6px 12px",borderRadius:999,fontWeight:600}}>🔒 TLS/HTTPS Secure</span>
+            <span style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(124,58,237,0.16)",border:"1px solid rgba(167,139,250,0.45)",color:"#c4b5fd",padding:"6px 12px",borderRadius:999,fontWeight:600}}>🛡️ Client-side AES-GCM ready</span>
+            <span style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(245,158,11,0.14)",border:"1px solid rgba(245,158,11,0.35)",color:"#fcd34d",padding:"6px 12px",borderRadius:999,fontWeight:600}}>🇮🇳 DPDP Act 2023 aligned</span>
+            <span style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(255,255,255,0.06)",border:"1px solid rgba(255,255,255,0.15)",padding:"6px 12px",borderRadius:999,fontWeight:600}}>📞 24×7 grievance: +91 93521 15498</span>
           </div>
           <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8,alignItems:"center"}}>
             <span style={{fontSize:12}}>© 2026 वाणी AI Pro — The Consulting Crew, Jaipur</span>
@@ -934,6 +957,13 @@ const ChatWidgetPage = () => {
               Advanced
             </label>
           </div>
+          <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,flexWrap:"wrap",marginTop:10,fontSize:11,color:"#6B7280"}}>
+            <span style={{display:"inline-flex",alignItems:"center",gap:4,color:"#16A34A",fontWeight:600}}>🔒 End-to-end TLS</span>
+            <span>·</span>
+            <a href="/privacy.html" style={{color:"#7C3AED",textDecoration:"none",fontWeight:600}}>Privacy</a>
+            <span>·</span>
+            <a href="/terms.html" style={{color:"#7C3AED",textDecoration:"none",fontWeight:600}}>Terms</a>
+          </div>
         </div>
 
         {/* Website mockup */}
@@ -1121,6 +1151,7 @@ const ControlCenter = () => {
 // ─── APP ROOT ─────────────────────────────────────────────────────────────────
 const App = () => {
   const [page, setPage] = useState("/");
+  const [session, setSession] = useState(null);
 
   const navigateTo = (hash) => {
     window.location.hash = hash;
@@ -1136,6 +1167,17 @@ const App = () => {
     handleHash();
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
+  }, []);
+
+  // Auth-ready stub: subscribe to session changes. Backend wiring (Firebase / etc.)
+  // plugs in later by replacing window.VaaniAuth.signInWith* implementations.
+  useEffect(() => {
+    if (!window.VaaniAuth) return;
+    let unsub = () => {};
+    window.VaaniAuth.init().then(() => {
+      unsub = window.VaaniAuth.onChange(s => setSession(s));
+    });
+    return () => unsub();
   }, []);
 
   return (
