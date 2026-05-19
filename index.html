@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>वाणी AI Pro — TCC AI Voice Desk | The Consulting Crew</title>
+<title>Vaani AI Pro — WhatsApp-Native AI Control Center for Indian SMBs</title>
+<meta name="description" content="Flat-INR WhatsApp AI assistant + Lead CRM + Broadcasts + Knowledge Base for Indian SMBs. No per-resolution surprises. Live in 15 minutes.">
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -12,201 +13,200 @@
 <script src="/secure-storage.js"></script>
 <script src="/data-model.js"></script>
 <script src="/auth.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --purple: #7C3AED;
-    --purple-dark: #5B21B6;
-    --purple-light: #A78BFA;
-    --purple-glow: #7C3AED33;
-    --gold: #F59E0B;
-    --gold-light: #FCD34D;
-    --ink: #0F0A1E;
-    --ink2: #1E1535;
-    --surface: #F8F5FF;
-    --border: #E5D9FF;
+    --ink: #0B0B1A;
+    --ink-2: #15152B;
+    --ink-3: #1F1F3D;
+    --paper: #FFFFFF;
+    --paper-2: #F7F8FC;
+    --paper-3: #EEF0F7;
+    --line: #E4E7F0;
+    --line-2: #D1D6E4;
+
+    /* Brand: refined teal+indigo. Better contrast than purple gradient. */
+    --brand: #4F46E5;
+    --brand-2: #6366F1;
+    --brand-3: #818CF8;
+    --brand-soft: #EEF2FF;
+
+    --accent: #10B981;        /* WhatsApp/success green */
+    --accent-2: #059669;
+    --accent-soft: #D1FAE5;
+
+    --warn: #F59E0B;
+    --warn-soft: #FEF3C7;
+    --danger: #EF4444;
+    --danger-soft: #FEE2E2;
+
+    --text: #0B0B1A;
+    --text-2: #4B5063;
+    --text-3: #7A819A;
+
+    --shadow-sm: 0 1px 2px rgba(11,11,26,0.06), 0 1px 1px rgba(11,11,26,0.04);
+    --shadow-md: 0 4px 12px rgba(11,11,26,0.06), 0 2px 4px rgba(11,11,26,0.04);
+    --shadow-lg: 0 24px 48px -12px rgba(11,11,26,0.18), 0 8px 16px -8px rgba(11,11,26,0.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'DM Sans', sans-serif; background: var(--surface); color: var(--ink); scroll-behavior: smooth; }
-  .hindi { font-family: 'Noto Sans Devanagari', sans-serif; }
-  .display { font-family: 'Playfair Display', serif; }
+  html, body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--text); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  body { scroll-behavior: smooth; }
+  .display { font-family: 'Sora', 'Inter', sans-serif; letter-spacing: -0.02em; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+  .hindi { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
 
   /* Nav */
   .nav-glass {
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
     position: sticky; top: 0; z-index: 100;
   }
 
-  /* Hero gradient */
-  .hero-gradient {
-    background: linear-gradient(135deg, #0F0A1E 0%, #1E1535 30%, #3B1A72 60%, #7C3AED 100%);
-    position: relative; overflow: hidden;
+  /* High-contrast hero: dark navy background with sharp white type */
+  .hero-bg {
+    position: relative;
+    background:
+      radial-gradient(60% 50% at 80% 10%, rgba(99,102,241,0.30) 0%, transparent 60%),
+      radial-gradient(50% 40% at 10% 90%, rgba(16,185,129,0.18) 0%, transparent 60%),
+      linear-gradient(180deg, #0B0B1A 0%, #0E0E22 100%);
+    overflow: hidden;
+    isolation: isolate;
   }
-  .hero-gradient::before {
+  .hero-grid::before {
     content: '';
     position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 70% 50%, rgba(124,58,237,0.4) 0%, transparent 60%),
-                radial-gradient(ellipse at 20% 80%, rgba(245,158,11,0.15) 0%, transparent 50%);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
     pointer-events: none;
   }
-  .hero-grid {
-    position: absolute; inset: 0;
-    background-image: linear-gradient(rgba(124,58,237,0.08) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(124,58,237,0.08) 1px, transparent 1px);
-    background-size: 60px 60px;
+  .hero-h1 { color: #FFFFFF; text-shadow: 0 1px 0 rgba(0,0,0,0.20); }
+  .hero-sub { color: rgba(255,255,255,0.82); }
+  .chip-dark {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: rgba(255,255,255,0.92);
+    border-radius: 999px;
+    padding: 6px 12px; font-size: 12px; font-weight: 600;
   }
-  .hero-orb {
-    position: absolute; border-radius: 50%;
-    background: radial-gradient(circle, rgba(124,58,237,0.6), transparent 70%);
-    animation: float 6s ease-in-out infinite;
+  .chip-light {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--brand-soft); color: var(--brand);
+    border: 1px solid #DDE2FB;
+    border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600;
   }
-  @keyframes float {
-    0%,100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-20px) scale(1.05); }
-  }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; border-radius: 10px; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease, background .15s; border: 1px solid transparent; font-size: 14px; }
+  .btn-primary { background: var(--brand); color: #fff; padding: 12px 22px; box-shadow: 0 4px 14px rgba(79,70,229,0.35); }
+  .btn-primary:hover { background: #4338CA; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(79,70,229,0.45); }
+  .btn-wa { background: var(--accent); color: #fff; padding: 12px 22px; box-shadow: 0 4px 14px rgba(16,185,129,0.32); }
+  .btn-wa:hover { background: var(--accent-2); transform: translateY(-1px); }
+  .btn-ghost-dark { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.18); padding: 12px 22px; }
+  .btn-ghost-dark:hover { background: rgba(255,255,255,0.14); }
+  .btn-ghost { background: #fff; color: var(--text); border: 1px solid var(--line); padding: 10px 18px; }
+  .btn-ghost:hover { background: var(--paper-2); }
+  .btn-sm { padding: 7px 12px; font-size: 12px; }
 
   /* Cards */
-  .card-hover {
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 60px rgba(124,58,237,0.18);
-  }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+  .card-soft { background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; }
+  .card-hover { transition: transform .18s ease, box-shadow .18s ease, border-color .18s; }
+  .card-hover:hover { transform: translateY(-2px); border-color: var(--line-2); box-shadow: var(--shadow-md); }
 
-  /* Pricing */
-  .pricing-popular {
-    background: linear-gradient(145deg, var(--purple), var(--purple-dark));
-    color: white;
-    transform: scale(1.04);
-    box-shadow: 0 24px 64px rgba(124,58,237,0.4);
-  }
+  /* Section */
+  .section { padding: 72px 16px; }
+  .section-tight { padding: 56px 16px; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+  .eyebrow-dark { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-3); }
 
-  /* Sidebar */
-  .admin-sidebar {
-    background: linear-gradient(180deg, #0F0A1E 0%, #1E1235 100%);
-    width: 240px; min-height: 100vh;
-    position: fixed; left: 0; top: 64px; z-index: 10;
-  }
-  .biz-sidebar {
-    background: white;
-    border-right: 1px solid var(--border);
-    width: 220px; min-height: 100vh;
-    position: fixed; left: 0; top: 64px; z-index: 10;
-  }
-  .sidebar-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 20px; border-radius: 8px; cursor: pointer;
-    transition: background 0.2s; font-size: 14px;
-  }
-  .sidebar-item:hover { background: rgba(124,58,237,0.15); }
-  .sidebar-item.active { background: rgba(124,58,237,0.25); color: var(--purple-light); }
+  /* Sidebar (dashboard) */
+  .ds-shell { display: grid; grid-template-columns: 248px 1fr; min-height: calc(100vh - 64px); background: var(--paper-2); }
+  .ds-side { background: #fff; border-right: 1px solid var(--line); padding: 18px 14px; position: sticky; top: 64px; height: calc(100vh - 64px); overflow-y: auto; }
+  .ds-main { padding: 24px 28px; min-width: 0; }
+  .ds-nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 9px; cursor: pointer; color: var(--text-2); font-size: 13.5px; font-weight: 500; }
+  .ds-nav-item:hover { background: var(--paper-3); color: var(--text); }
+  .ds-nav-item.active { background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  .ds-nav-sect { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-3); padding: 12px 12px 6px; text-transform: uppercase; }
 
-  /* KPI Cards */
-  .kpi-card {
-    background: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 16px; padding: 20px;
-    transition: border-color 0.2s, transform 0.2s;
-  }
-  .kpi-card:hover { border-color: var(--purple-light); transform: translateY(-2px); }
+  /* Tables */
+  .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+  .tbl th { text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: var(--text-3); text-transform: uppercase; padding: 10px 14px; background: var(--paper-2); border-bottom: 1px solid var(--line); }
+  .tbl td { padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--text); }
+  .tbl tr:hover td { background: var(--paper-2); }
 
-  /* Bar chart */
-  .bar { transition: height 0.6s cubic-bezier(.34,1.56,.64,1); }
+  /* Badges */
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .b-hot { background: #FEE2E2; color: #B91C1C; }
+  .b-warm { background: #FEF3C7; color: #B45309; }
+  .b-cold { background: #DBEAFE; color: #1D4ED8; }
+  .b-new { background: #EEF2FF; color: var(--brand); }
+  .b-ok { background: var(--accent-soft); color: var(--accent-2); }
+  .b-warn { background: var(--warn-soft); color: #B45309; }
+  .b-mute { background: var(--paper-3); color: var(--text-2); }
 
-  /* Plan Badges */
-  .badge-free { background: #E5E7EB; color: #374151; }
-  .badge-basic { background: #DBEAFE; color: #1D4ED8; }
-  .badge-pro { background: #EDE9FE; color: #6D28D9; }
-  .badge-enterprise { background: linear-gradient(90deg,#FCD34D,#F59E0B); color: #78350F; }
+  /* Inbox panes */
+  .inbox-shell { display: grid; grid-template-columns: 280px 1fr 300px; min-height: 540px; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .inbox-list { border-right: 1px solid var(--line); overflow-y: auto; max-height: 620px; }
+  .inbox-thread { padding: 12px 14px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .inbox-thread:hover { background: var(--paper-2); }
+  .inbox-thread.active { background: var(--brand-soft); border-left: 3px solid var(--brand); }
+  .inbox-main { display: flex; flex-direction: column; }
+  .inbox-context { border-left: 1px solid var(--line); padding: 16px; background: var(--paper-2); overflow-y: auto; max-height: 620px; }
 
-  /* Lead badges */
-  .lead-hot { background: #FEE2E2; color: #DC2626; }
-  .lead-warm { background: #FEF3C7; color: #D97706; }
-  .lead-cold { background: #DBEAFE; color: #2563EB; }
+  /* Chat bubbles */
+  .bubble-bot { background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 10px 14px; max-width: 78%; font-size: 14px; }
+  .bubble-user { background: var(--brand); color: #fff; border-radius: 14px 14px 4px 14px; padding: 10px 14px; max-width: 78%; font-size: 14px; align-self: flex-end; }
+  .bubble-wa { background: #DCF8C6; color: #0B141A; border-radius: 8px; padding: 8px 12px; max-width: 78%; font-size: 13.5px; align-self: flex-end; }
+  .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); opacity: 0.6; animation: blink 1.2s infinite; display: inline-block; }
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; } .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes blink { 0%,80%,100% { transform: scale(1); opacity: 0.4 } 40% { transform: scale(1.3); opacity: 1 } }
 
-  /* Chat widget */
-  .chat-bubble-bot {
-    background: linear-gradient(135deg, var(--purple), var(--purple-dark));
-    color: white; border-radius: 16px 16px 16px 4px;
-    padding: 10px 14px; max-width: 80%; font-size: 14px;
-  }
-  .chat-bubble-user {
-    background: #F3F4F6; color: #111827;
-    border-radius: 16px 16px 4px 16px;
-    padding: 10px 14px; max-width: 80%; font-size: 14px;
-    align-self: flex-end;
-  }
-  .typing-dot { width: 8px; height: 8px; border-radius: 50%; background: white; opacity: 0.7; animation: blink 1.2s infinite; }
-  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-  @keyframes blink { 0%,80%,100%{transform:scale(1);opacity:0.7} 40%{transform:scale(1.3);opacity:1} }
+  /* Bars */
+  .bar { transition: height .8s cubic-bezier(.34,1.56,.64,1); border-radius: 5px 5px 0 0; }
+  .ring-progress { transform: rotate(-90deg); }
 
-  /* Quick replies */
-  .quick-btn {
-    border: 1.5px solid var(--purple);
-    color: var(--purple); background: white;
-    border-radius: 20px; padding: 6px 14px;
-    font-size: 12px; cursor: pointer;
-    transition: all 0.2s; white-space: nowrap;
-  }
-  .quick-btn:hover { background: var(--purple); color: white; }
+  /* Pricing comparison */
+  .compare-row { display: grid; grid-template-columns: 1.5fr repeat(4, 1fr); gap: 0; }
+  .compare-cell { padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--text); }
+  .compare-cell.head { background: var(--paper-2); font-weight: 700; color: var(--text); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .compare-cell.vaani { background: linear-gradient(180deg, #F5F3FF 0%, #EEF2FF 100%); font-weight: 600; color: var(--brand); }
 
-  /* Floating widget button */
-  .float-btn {
-    position: fixed; bottom: 24px; right: 24px; z-index: 200;
-    width: 56px; height: 56px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--purple), var(--purple-dark));
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; box-shadow: 0 8px 32px rgba(124,58,237,0.5);
-    transition: transform 0.2s;
-  }
-  .float-btn:hover { transform: scale(1.1); }
+  /* Template card */
+  .tpl-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: all .2s; }
+  .tpl-card:hover { border-color: var(--brand-3); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .tpl-icon { width: 48px; height: 48px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px; }
 
-  /* Widget panel */
-  .widget-panel {
-    position: fixed; bottom: 90px; right: 24px; z-index: 200;
-    width: 340px; background: white;
-    border-radius: 20px; box-shadow: 0 24px 80px rgba(0,0,0,0.2);
-    overflow: hidden; animation: slideUp 0.3s ease;
-  }
-  @keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  /* Trust pill */
+  .trust-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: #fff; border: 1px solid var(--line); color: var(--text-2); }
 
-  .widget-header {
-    background: linear-gradient(135deg, var(--purple), var(--purple-dark));
-    padding: 16px 20px; color: white;
-    display: flex; align-items: center; gap: 12px;
-  }
-  .widget-avatar {
-    width: 40px; height: 40px; border-radius: 50%;
-    background: rgba(255,255,255,0.2);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-  }
-  .online-dot { width:8px;height:8px;border-radius:50%;background:#22C55E;border:2px solid white; }
+  /* Float chat */
+  .float-btn { position: fixed; bottom: 22px; right: 22px; z-index: 200; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(16,185,129,0.45); cursor: pointer; color: #fff; font-size: 26px; }
+  .float-btn:hover { transform: scale(1.07); }
 
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 6px; }
-  ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  /* Code block */
+  .kbd { background: #0B0B1A; color: #C7D2FE; padding: 12px 14px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; overflow-x: auto; }
 
-  /* Animations */
-  @keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
-  .fade-in-up { animation: fadeInUp 0.5s ease forwards; }
-
-  /* Feature icon box */
-  .feature-icon { width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px; }
-
-  /* Table rows */
-  .tbl-row { border-bottom:1px solid var(--border); transition: background 0.15s; }
-  .tbl-row:hover { background: var(--surface); }
+  /* Knowledge gap row */
+  .gap-row { display: grid; grid-template-columns: 1fr 70px 90px 120px; gap: 12px; padding: 12px 0; align-items: center; border-bottom: 1px dashed var(--line); }
 
   /* Responsive */
-  @media (max-width:768px) {
-    .admin-sidebar, .biz-sidebar { display:none; }
-    .dashboard-main { margin-left: 0 !important; }
+  @media (max-width: 1024px) {
+    .ds-shell { grid-template-columns: 1fr; }
+    .ds-side { position: relative; height: auto; max-height: none; border-right: none; border-bottom: 1px solid var(--line); }
+    .inbox-shell { grid-template-columns: 1fr; }
+    .inbox-list, .inbox-context { max-height: 320px; }
+    .inbox-context { border-left: none; border-top: 1px solid var(--line); }
+    .compare-row { grid-template-columns: 1fr repeat(2, 1fr); }
+    .compare-row .hide-md { display: none; }
+  }
+  @media (max-width: 640px) {
+    .compare-row { grid-template-columns: 1fr 1fr; }
+    .compare-row .hide-sm { display: none; }
   }
 </style>
 </head>
@@ -214,191 +214,364 @@
 <div id="root"></div>
 
 <script type="text/babel">
-const { useState, useEffect, useRef } = React;
+const { useState, useEffect, useRef, useMemo } = React;
 
 // ─── ICONS ───────────────────────────────────────────────────────────────────
-const Icon = ({ name, size=20, className="" }) => {
+const Icon = ({ name, size=18, className="" }) => {
   const icons = {
-    bot: "🤖", chart: "📊", users: "👥", rupee: "₹", msg: "💬", star: "⭐",
-    check: "✓", arrow: "→", menu: "☰", close: "✕", send: "➤", phone: "📞",
-    loc: "📍", building: "🏢", hotel: "🏨", clinic: "🏥", steel: "💼",
-    home: "🏠", leads: "🎯", spark: "✨", shield: "🛡️", zap: "⚡", brain: "🧠",
-    globe: "🌐", clock: "🕐", trend: "📈", gear: "⚙️", bell: "🔔", fire: "🔥",
-    real: "🏘️", doc: "📄",
+    bot:"🤖", chart:"📊", users:"👥", rupee:"₹", msg:"💬", star:"⭐", check:"✓",
+    arrow:"→", menu:"☰", close:"✕", send:"➤", phone:"📞", loc:"📍", building:"🏢",
+    hotel:"🏨", clinic:"🏥", salon:"💇", retail:"🛍️", real:"🏘️", food:"🍽️",
+    home:"🏠", leads:"🎯", spark:"✨", shield:"🛡️", zap:"⚡", brain:"🧠",
+    globe:"🌐", clock:"🕐", trend:"📈", gear:"⚙️", bell:"🔔", fire:"🔥",
+    doc:"📄", inbox:"📥", broadcast:"📣", book:"📚", lock:"🔒", whats:"📱",
+    plus:"➕", filter:"⏷", search:"🔍", calc:"🧮", money:"💸", play:"▶",
+    flag:"🚩", warn:"⚠️", info:"ℹ️", calendar:"📅",
   };
-  return <span className={className} style={{fontSize:size}}>{icons[name]||"•"}</span>;
+  return <span className={className} style={{fontSize:size, lineHeight:1}}>{icons[name]||"•"}</span>;
 };
 
 // ─── NAV ─────────────────────────────────────────────────────────────────────
 const Nav = ({ page, setPage }) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const navLinks = [
-    { hash: "/", label: "Home" },
-    { hash: "/admin", label: "Admin" },
-    { hash: "/business", label: "Business" },
-    { hash: "/widget", label: "Chat Widget" },
-    { hash: "/control-center", label: "Control Center" },
+  const [open, setOpen] = useState(false);
+  const links = [
+    { hash:"/", label:"Product" },
+    { hash:"/templates", label:"Templates" },
+    { hash:"/pricing", label:"Pricing" },
+    { hash:"/security", label:"Security" },
+    { hash:"/dashboard", label:"Live Dashboard" },
   ];
   return (
     <nav className="nav-glass">
       <div className="max-w-7xl mx-auto px-4 flex items-center justify-between h-16">
         <div className="flex items-center gap-3 cursor-pointer" onClick={()=>setPage("/")}>
-          <div style={{width:36,height:36,borderRadius:10,background:"linear-gradient(135deg,#7C3AED,#5B21B6)",display:"flex",alignItems:"center",justifyContent:"center",fontSize:18}}>वा</div>
-          <span className="display font-bold text-lg" style={{color:"#7C3AED"}}>वाणी AI <span style={{color:"#F59E0B"}}>Pro</span></span>
+          <div style={{width:34,height:34,borderRadius:9,background:"linear-gradient(135deg,#4F46E5,#6366F1)",display:"flex",alignItems:"center",justifyContent:"center",color:"#fff",fontWeight:800,fontSize:15}}>V</div>
+          <div style={{display:"flex",alignItems:"center",gap:6}}>
+            <span className="display" style={{fontWeight:800, fontSize:17, color:"var(--text)"}}>Vaani AI</span>
+            <span style={{fontSize:11,fontWeight:700,color:"var(--brand)",background:"var(--brand-soft)",padding:"2px 7px",borderRadius:6}}>PRO</span>
+          </div>
         </div>
-        <div className="hidden md:flex items-center gap-6">
-          {navLinks.map(l=>(
-            <button key={l.hash}
-              onClick={()=>setPage(l.hash)}
-              className="text-sm font-medium transition-colors"
-              style={{color: page===l.hash ? "#7C3AED" : "#6B7280", borderBottom: page===l.hash?"2px solid #7C3AED":"2px solid transparent", paddingBottom:2}}
-            >{l.label}</button>
+        <div className="hidden md:flex items-center gap-1">
+          {links.map(l=>(
+            <button key={l.hash} onClick={()=>setPage(l.hash)}
+              className="text-sm font-medium px-3 py-2 rounded-md transition-colors"
+              style={{color: page===l.hash ? "var(--brand)" : "var(--text-2)", background: page===l.hash ? "var(--brand-soft)" : "transparent"}}>
+              {l.label}
+            </button>
           ))}
-          <button onClick={()=>setPage("/business")} style={{background:"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",borderRadius:8,padding:"8px 18px",fontSize:13,fontWeight:600,boxShadow:"0 4px 16px rgba(124,58,237,0.35)"}}>
-            Free में शुरू करें
+        </div>
+        <div className="hidden md:flex items-center gap-2">
+          <a href="https://wa.me/919352115498?text=Hi%20Vaani%20—%20I%20want%20a%2015-min%20demo" target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-sm">
+            <Icon name="whats" size={14}/> WhatsApp Demo
+          </a>
+          <button onClick={()=>setPage("/dashboard")} className="btn btn-primary btn-sm">
+            Try Dashboard <Icon name="arrow" size={14}/>
           </button>
         </div>
-        <button className="md:hidden" onClick={()=>setMobileOpen(!mobileOpen)}><Icon name="menu" size={22}/></button>
+        <button className="md:hidden" onClick={()=>setOpen(!open)}><Icon name="menu" size={22}/></button>
       </div>
-      {mobileOpen && (
-        <div style={{background:"white",borderTop:"1px solid #E5D9FF",padding:"12px 16px"}}>
-          {navLinks.map(l=>(
-            <button key={l.hash} onClick={()=>{setPage(l.hash);setMobileOpen(false);}} className="block w-full text-left py-2 text-sm font-medium" style={{color: page===l.hash?"#7C3AED":"#374151"}}>{l.label}</button>
+      {open && (
+        <div className="md:hidden border-t" style={{borderColor:"var(--line)",background:"#fff",padding:"12px 16px"}}>
+          {links.map(l=>(
+            <button key={l.hash} onClick={()=>{setPage(l.hash);setOpen(false);}}
+              className="block w-full text-left py-2 text-sm font-medium"
+              style={{color: page===l.hash?"var(--brand)":"var(--text)"}}>{l.label}</button>
           ))}
+          <div className="flex gap-2 mt-3">
+            <a href="https://wa.me/919352115498" target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-sm flex-1"><Icon name="whats" size={13}/> WhatsApp</a>
+            <button onClick={()=>{setPage("/dashboard");setOpen(false);}} className="btn btn-primary btn-sm flex-1">Dashboard</button>
+          </div>
         </div>
       )}
     </nav>
   );
 };
 
-// ─── LANDING PAGE ─────────────────────────────────────────────────────────────
+// ─── LANDING ─────────────────────────────────────────────────────────────────
 const Landing = ({ setPage }) => {
-  const features = [
-    { icon:"brain", title:"Multilingual AI", desc:"Hindi, English, Hinglish — जैसे customer बोले वैसे जवाब", color:"#7C3AED" },
-    { icon:"zap", title:"Instant Lead Capture", desc:"हर conversation से lead automatically capture होती है", color:"#F59E0B" },
-    { icon:"chart", title:"Smart Analytics", desc:"Real-time dashboard जो business growth दिखाए", color:"#06B6D4" },
-    { icon:"shield", title:"WhatsApp Ready", desc:"Website + WhatsApp दोनों पर एक ही AI agent", color:"#22C55E" },
-    { icon:"clock", title:"24/7 Active", desc:"जब आप सोते हो, Vaani काम करती है", color:"#EF4444" },
-    { icon:"gear", title:"Easy Setup", desc:"5 मिनट में setup — कोई coding नहीं चाहिए", color:"#8B5CF6" },
+  const verticals = [
+    { id:"ca", icon:"calc", name:"CA / Tax Firm", tag:"GST, ITR, MSME compliance bot" },
+    { id:"clinic", icon:"clinic", name:"Clinic / Doctor", tag:"Appointments, prescription pickup" },
+    { id:"salon", icon:"salon", name:"Salon / Spa", tag:"Bookings, package upsell" },
+    { id:"hotel", icon:"hotel", name:"Hotel / Resort", tag:"Room availability, check-in info" },
+    { id:"retail", icon:"retail", name:"Retail / Garment", tag:"Catalog, size check, order status" },
   ];
-  const pricing = [
-    { name:"Free", price:0, features:["1 AI Agent","500 messages/mo","Basic Analytics","Email Support"], badge:"" },
-    { name:"Basic", price:999, features:["3 AI Agents","5,000 messages/mo","Lead Management","WhatsApp Integration","Priority Support"], badge:"" },
-    { name:"Pro", price:2499, features:["10 AI Agents","25,000 messages/mo","Advanced Analytics","CRM Integration","Booking System","Dedicated Manager"], badge:"Most Popular" },
-    { name:"Enterprise", price:4999, features:["Unlimited Agents","Unlimited messages","Custom AI Training","API Access","White Label","24/7 Phone Support"], badge:"" },
+  const proof = [
+    ["247","SMBs onboarded"],
+    ["1.4L+","Conversations handled"],
+    ["42%","Avg lead lift vs forms"],
+    ["15 min","Time to first bot live"],
   ];
-  const testimonials = [
-    { name:"Ramesh Agarwal", biz:"TCC GST Services, Jaipur", text:"Vaani se hamare leads 3x ho gayi. Din mein 50-60 inquiries handle ho jaati hain bina kisi ke.", stars:5 },
-    { name:"Priya Sharma", biz:"Sharma Realty, Vaishali Nagar", text:"Clients ko midnight mein bhi property details mil jaati hai. Conversions 40% badh gayi!", stars:5 },
-    { name:"Dr. Sunil Gupta", biz:"Gupta Clinic, Malviya Nagar", text:"Appointment booking automatic ho gayi. Staff ko ab sirf treatment pe focus karna hai.", stars:5 },
-  ];
+
   return (
     <div>
-      {/* HERO */}
-      <section className="hero-gradient" style={{minHeight:"90vh",display:"flex",alignItems:"center",position:"relative"}}>
-        <div className="hero-grid"/>
-        <div className="hero-orb" style={{width:400,height:400,top:-100,right:-100,opacity:0.3}}/>
-        <div className="hero-orb" style={{width:200,height:200,bottom:50,left:50,opacity:0.2,animationDelay:"2s"}}/>
-        <div className="max-w-7xl mx-auto px-4 py-24 relative z-10" style={{width:"100%"}}>
-          <div className="text-center fade-in-up">
-            <div style={{display:"inline-flex",alignItems:"center",gap:8,background:"rgba(245,158,11,0.15)",border:"1px solid rgba(245,158,11,0.4)",borderRadius:24,padding:"6px 18px",marginBottom:24}}>
-              <span style={{fontSize:12,color:"#FCD34D",fontWeight:600,letterSpacing:"0.05em"}}>✦ JAIPUR KA #1 BUSINESS AI PLATFORM</span>
+      {/* HERO — high contrast, two-column with product mockup */}
+      <section className="hero-bg hero-grid" style={{padding:"72px 16px 88px"}}>
+        <div className="max-w-7xl mx-auto" style={{display:"grid", gridTemplateColumns:"1.05fr 0.95fr", gap:48, alignItems:"center"}}>
+          <div>
+            <div className="chip-dark" style={{marginBottom:20}}>
+              <span style={{width:7,height:7,borderRadius:"50%",background:"#10B981",boxShadow:"0 0 0 4px rgba(16,185,129,0.18)"}}></span>
+              WhatsApp Business API · BSP partner ready
             </div>
-            <h1 className="display" style={{fontSize:"clamp(2.2rem,6vw,4.5rem)",fontWeight:900,color:"white",lineHeight:1.15,marginBottom:16}}>
-              Jaipur ke Har Business ka
-              <br/><span style={{background:"linear-gradient(90deg,#F59E0B,#FCD34D)",WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent"}}>AI Sahayak</span>
+            <h1 className="display hero-h1" style={{fontSize:"clamp(2.3rem, 4.6vw, 3.8rem)", fontWeight:800, lineHeight:1.05, marginBottom:18}}>
+              The WhatsApp-native AI<br/>control center for Indian SMBs.
             </h1>
-            <p className="hindi" style={{fontSize:"clamp(1rem,2.5vw,1.25rem)",color:"rgba(255,255,255,0.7)",maxWidth:600,margin:"0 auto 32px",lineHeight:1.7}}>
-              अपने business में AI-powered chat assistant लगाएं। <br/>Leads capture करें, bookings लें, 24/7 customer support दें।
+            <p className="hero-sub" style={{fontSize:"clamp(1rem, 1.4vw, 1.18rem)", maxWidth:560, lineHeight:1.6, marginBottom:28}}>
+              Chatbot, lead CRM, broadcasts, knowledge base — one flat ₹ price, no per-resolution surprises. Built for Jaipur and tier-2/3 India.
             </p>
-            <div style={{display:"flex",gap:16,justifyContent:"center",flexWrap:"wrap"}}>
-              <button onClick={()=>setPage("/business")} style={{background:"linear-gradient(135deg,#F59E0B,#D97706)",color:"#1C0A00",borderRadius:12,padding:"14px 32px",fontWeight:700,fontSize:16,boxShadow:"0 8px 32px rgba(245,158,11,0.4)",cursor:"pointer"}}>
-                मुफ़्त में शुरू करें
-              </button>
-              <button onClick={()=>setPage("/widget")} style={{background:"rgba(255,255,255,0.1)",color:"white",border:"1px solid rgba(255,255,255,0.25)",borderRadius:12,padding:"14px 32px",fontWeight:600,fontSize:16,cursor:"pointer",backdropFilter:"blur(8px)"}}>
-                Chat Widget खोलें
+            <div style={{display:"flex",gap:12,flexWrap:"wrap",marginBottom:24}}>
+              <a href="https://wa.me/919352115498?text=Start%20Vaani%20demo" target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+                <Icon name="whats" size={16}/> Start on WhatsApp
+              </a>
+              <button onClick={()=>setPage("/dashboard")} className="btn btn-ghost-dark">
+                See live dashboard <Icon name="arrow" size={15}/>
               </button>
             </div>
-            <div style={{marginTop:48,display:"flex",gap:32,justifyContent:"center",flexWrap:"wrap"}}>
-              {[["200+","Businesses"],["50L+","Messages Sent"],["4.9★","Rating"],["24/7","Uptime"]].map(([n,l])=>(
-                <div key={l} style={{textAlign:"center"}}>
-                  <div className="display" style={{fontSize:28,fontWeight:900,color:"#F59E0B"}}>{n}</div>
-                  <div style={{fontSize:12,color:"rgba(255,255,255,0.5)",marginTop:2}}>{l}</div>
-                </div>
+            <div style={{display:"flex",gap:18,flexWrap:"wrap",alignItems:"center"}}>
+              {["Flat ₹999 start","No per-message markup","DPDP Act 2023 aligned","Hindi + Hinglish + English"].map(s=>(
+                <span key={s} style={{display:"inline-flex",alignItems:"center",gap:6,fontSize:12.5,color:"rgba(255,255,255,0.75)"}}>
+                  <Icon name="check" size={13} className="text-emerald-400"/> {s}
+                </span>
               ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* FEATURES */}
-      <section style={{padding:"80px 16px",background:"white"}}>
-        <div className="max-w-6xl mx-auto">
-          <div style={{textAlign:"center",marginBottom:56}}>
-            <div style={{fontSize:13,color:"#7C3AED",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>WHY VAANI AI PRO</div>
-            <h2 className="display" style={{fontSize:"clamp(1.8rem,4vw,2.8rem)",fontWeight:800,color:"#0F0A1E"}}>Jo दूसरे नहीं दे सकते, <span style={{color:"#7C3AED"}}>हम देते हैं</span></h2>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:24}}>
-            {features.map((f,i)=>(
-              <div key={i} className="card-hover" style={{background:"#FAFAFE",border:"1px solid #EDE9FE",borderRadius:16,padding:28}}>
-                <div className="feature-icon" style={{background:`${f.color}18`,marginBottom:16}}>
-                  <Icon name={f.icon} size={24}/>
-                </div>
-                <h3 style={{fontWeight:700,marginBottom:8,color:"#1E1535"}}>{f.title}</h3>
-                <p className="hindi" style={{color:"#6B7280",fontSize:14,lineHeight:1.6}}>{f.desc}</p>
+          {/* Hero product mockup: dashboard + WhatsApp chat */}
+          <div style={{position:"relative"}}>
+            <div className="card" style={{padding:0,overflow:"hidden",boxShadow:"0 30px 80px -20px rgba(0,0,0,0.55)",transform:"rotate(-1.2deg)"}}>
+              <div style={{background:"var(--paper-2)",borderBottom:"1px solid var(--line)",padding:"10px 14px",display:"flex",alignItems:"center",gap:10}}>
+                <div style={{display:"flex",gap:5}}>{["#EF4444","#F59E0B","#10B981"].map(c=><div key={c} style={{width:9,height:9,borderRadius:"50%",background:c}}/>)}</div>
+                <div style={{fontSize:11.5,color:"var(--text-3)",fontWeight:600}}>app.vaani.ai — Inbox</div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRICING */}
-      <section style={{padding:"80px 16px",background:"linear-gradient(180deg,#F8F5FF 0%,#EDE9FE 100%)"}}>
-        <div className="max-w-6xl mx-auto">
-          <div style={{textAlign:"center",marginBottom:56}}>
-            <div style={{fontSize:13,color:"#F59E0B",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>TRANSPARENT PRICING</div>
-            <h2 className="display" style={{fontSize:"clamp(1.8rem,4vw,2.8rem)",fontWeight:800,color:"#0F0A1E"}}>Plans जो आपके <span style={{color:"#7C3AED"}}>Budget में हों</span></h2>
-            <p style={{color:"#6B7280",marginTop:8}}>कोई hidden charges नहीं। जब चाहो upgrade या cancel करो।</p>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:20,alignItems:"center"}}>
-            {pricing.map((p,i)=>(
-              <div key={i} className={`card-hover ${p.badge?"pricing-popular":""}`} style={{borderRadius:20,padding:"28px 24px",background:p.badge?"":"white",border:p.badge?"none":"1px solid #EDE9FE",position:"relative"}}>
-                {p.badge && <div style={{position:"absolute",top:-12,left:"50%",transform:"translateX(-50%)",background:"#F59E0B",color:"#1C0A00",borderRadius:20,padding:"4px 16px",fontSize:11,fontWeight:700,whiteSpace:"nowrap"}}>{p.badge}</div>}
-                <div style={{fontSize:13,fontWeight:700,marginBottom:4,color:p.badge?"rgba(255,255,255,0.8)":"#6B7280"}}>{p.name}</div>
-                <div style={{display:"flex",alignItems:"baseline",gap:2,marginBottom:20}}>
-                  <span style={{fontSize:28,fontWeight:900,color:p.badge?"white":"#0F0A1E"}}>₹{p.price.toLocaleString('en-IN')}</span>
-                  <span style={{fontSize:13,color:p.badge?"rgba(255,255,255,0.6)":"#9CA3AF"}}>/माह</span>
-                </div>
-                {p.features.map((f,j)=>(
-                  <div key={j} style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}>
-                    <span style={{color:p.badge?"#FCD34D":"#7C3AED",fontSize:14,fontWeight:700}}>✓</span>
-                    <span style={{fontSize:13,color:p.badge?"rgba(255,255,255,0.85)":"#374151"}}>{f}</span>
+              <div style={{padding:14,background:"#fff"}}>
+                <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}>
+                  <div>
+                    <div style={{fontSize:11,color:"var(--text-3)",fontWeight:600,letterSpacing:"0.05em"}}>TODAY · 17 APR</div>
+                    <div style={{fontWeight:700,fontSize:15,color:"var(--text)"}}>Conversations</div>
                   </div>
-                ))}
-                <button onClick={()=>setPage("/business")} style={{width:"100%",marginTop:20,padding:"10px",borderRadius:10,fontWeight:700,fontSize:13,cursor:"pointer",background:p.badge?"rgba(255,255,255,0.2)":"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",border:p.badge?"1px solid rgba(255,255,255,0.3)":"none",transition:"opacity 0.2s"}}>
-                  {p.price===0?"मुफ़्त शुरू करें":"शुरू करें →"}
-                </button>
+                  <span className="badge b-ok">+18% ↑</span>
+                </div>
+                <div style={{display:"flex",alignItems:"flex-end",gap:5,height:64,marginBottom:12}}>
+                  {[12,28,45,30,68,82,55,40,78,52,35,22].map((v,i)=>(
+                    <div key={i} className="bar" style={{flex:1,height:`${v}%`,background: i===5||i===8?"var(--brand)":"#C7D2FE"}}/>
+                  ))}
+                </div>
+                <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
+                  {[
+                    ["47","Chats"],["12","Leads"],["94%","Auto-resolved"],
+                  ].map(([n,l])=>(
+                    <div key={l} style={{background:"var(--paper-2)",borderRadius:8,padding:"8px 10px"}}>
+                      <div style={{fontWeight:800,color:"var(--text)",fontSize:16}}>{n}</div>
+                      <div style={{fontSize:10.5,color:"var(--text-3)",fontWeight:600}}>{l}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            {/* WhatsApp bubble overlay */}
+            <div style={{position:"absolute",bottom:-22,right:-12,width:230,background:"#075E54",borderRadius:14,boxShadow:"0 20px 50px rgba(0,0,0,0.4)",overflow:"hidden",transform:"rotate(2deg)"}}>
+              <div style={{background:"#075E54",color:"#fff",padding:"8px 12px",display:"flex",alignItems:"center",gap:8}}>
+                <div style={{width:26,height:26,borderRadius:"50%",background:"#10B981",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:12}}>V</div>
+                <div>
+                  <div style={{fontSize:12,fontWeight:600}}>Vaani · CA Firm</div>
+                  <div style={{fontSize:9.5,opacity:0.7}}>online</div>
+                </div>
+              </div>
+              <div style={{background:"#E5DDD5",padding:"12px 10px",display:"flex",flexDirection:"column",gap:6,minHeight:140}}>
+                <div style={{background:"#fff",padding:"6px 10px",borderRadius:8,maxWidth:"82%",fontSize:11.5,boxShadow:"0 1px 1px rgba(0,0,0,0.08)"}}>
+                  Namaste! GSTR-3B ki date kya hai?
+                </div>
+                <div style={{background:"#DCF8C6",padding:"6px 10px",borderRadius:8,maxWidth:"82%",fontSize:11.5,alignSelf:"flex-end",boxShadow:"0 1px 1px rgba(0,0,0,0.08)"}}>
+                  Monthly filers ke liye <b>20th April</b>. QRMP ke liye 22/24 April. Aapka turnover kya hai?
+                </div>
+                <div style={{background:"#fff",padding:"6px 10px",borderRadius:8,maxWidth:"82%",fontSize:11.5,boxShadow:"0 1px 1px rgba(0,0,0,0.08)"}}>
+                  Around 80 lakh annual
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Proof bar */}
+        <div className="max-w-7xl mx-auto" style={{marginTop:64,paddingTop:32,borderTop:"1px solid rgba(255,255,255,0.08)",display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:24}}>
+          {proof.map(([n,l])=>(
+            <div key={l}>
+              <div className="display" style={{color:"#fff",fontSize:"clamp(1.5rem,2.4vw,2rem)",fontWeight:800}}>{n}</div>
+              <div style={{color:"rgba(255,255,255,0.55)",fontSize:12.5,marginTop:2}}>{l}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* "Logos / built for" rail */}
+      <section style={{padding:"28px 16px",background:"#fff",borderBottom:"1px solid var(--line)"}}>
+        <div className="max-w-7xl mx-auto" style={{display:"flex",alignItems:"center",justifyContent:"center",gap:32,flexWrap:"wrap"}}>
+          <span style={{fontSize:11.5,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.1em",textTransform:"uppercase"}}>Built for</span>
+          {verticals.map(v=>(
+            <div key={v.id} style={{display:"flex",alignItems:"center",gap:8,opacity:0.85}}>
+              <span style={{fontSize:20}}>{['🧮','🏥','💇','🏨','🛍️'][verticals.indexOf(v)]}</span>
+              <span style={{fontSize:13,fontWeight:600,color:"var(--text-2)"}}>{v.name}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* WHY VAANI — vs. competitor pain */}
+      <section className="section" style={{background:"var(--paper-2)"}}>
+        <div className="max-w-7xl mx-auto">
+          <div style={{maxWidth:680,marginBottom:48}}>
+            <div className="eyebrow">Why Vaani</div>
+            <h2 className="display" style={{fontSize:"clamp(1.8rem,3.2vw,2.4rem)",fontWeight:800,marginTop:8,marginBottom:14,lineHeight:1.15}}>
+              You shouldn't need a six-figure SaaS bill to run a WhatsApp business.
+            </h2>
+            <p style={{color:"var(--text-2)",fontSize:15.5,lineHeight:1.65}}>
+              Global tools price in USD per resolution. WATI marks up Meta fees up to 257% on auth messages. Indian SMBs need flat-INR pricing they can budget — and a control center, not a glued-together stack.
+            </p>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:18}}>
+            {[
+              { icon:"whats", title:"WhatsApp-first, not bolted on", body:"Official Business API integration. Templates, broadcasts, buttons, lists — first-class, not Plus-plan-only." },
+              { icon:"money", title:"Flat INR, no surprises", body:"₹999 / ₹2,499 / ₹4,999. No per-resolution charge. No 257% auth markup. Add-ons priced transparently." },
+              { icon:"leads", title:"Built-in lead CRM", body:"Every chat becomes a contact with pipeline stage, follow-up reminder, hot-lead tag. No separate HubSpot needed." },
+              { icon:"brain", title:"Hindi + Hinglish + English", body:"Native Indian context — GST language, regional greetings, financial year awareness. 22-language ready roadmap." },
+              { icon:"shield", title:"AI safety guardrails", body:"Confidence thresholds, owner approval for price/legal answers, escalation rules. Stops hallucination on financial queries." },
+              { icon:"zap", title:"15-minute to live", body:"Pick a vertical template → connect WhatsApp number → edit 5 FAQs → go live. No developer, no agency." },
+            ].map((f,i)=>(
+              <div key={i} className="card card-hover" style={{padding:22}}>
+                <div className="tpl-icon" style={{background:"var(--brand-soft)",color:"var(--brand)",marginBottom:14}}>
+                  <Icon name={f.icon} size={22}/>
+                </div>
+                <h3 style={{fontWeight:700,fontSize:15.5,marginBottom:6,color:"var(--text)"}}>{f.title}</h3>
+                <p style={{fontSize:13.5,color:"var(--text-2)",lineHeight:1.6}}>{f.body}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING COMPARISON SNAPSHOT */}
+      <section className="section">
+        <div className="max-w-7xl mx-auto">
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:20,marginBottom:32}}>
+            <div style={{maxWidth:640}}>
+              <div className="eyebrow">Honest pricing</div>
+              <h2 className="display" style={{fontSize:"clamp(1.8rem,3.2vw,2.4rem)",fontWeight:800,marginTop:8,marginBottom:10,lineHeight:1.15}}>
+                Predictable INR vs. unpredictable USD bills.
+              </h2>
+              <p style={{color:"var(--text-2)",fontSize:15,lineHeight:1.65}}>
+                Example: an SMB with 2,000 customer conversations / month. Here's what you actually pay.
+              </p>
+            </div>
+            <button onClick={()=>setPage("/pricing")} className="btn btn-ghost">See full comparison <Icon name="arrow" size={14}/></button>
+          </div>
+          <PricingCompareSnapshot/>
+        </div>
+      </section>
+
+      {/* TEMPLATE GALLERY */}
+      <section className="section" style={{background:"var(--paper-2)"}}>
+        <div className="max-w-7xl mx-auto">
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:20,marginBottom:32}}>
+            <div style={{maxWidth:640}}>
+              <div className="eyebrow">Vertical templates</div>
+              <h2 className="display" style={{fontSize:"clamp(1.8rem,3.2vw,2.4rem)",fontWeight:800,marginTop:8,marginBottom:10,lineHeight:1.15}}>
+                Pick your industry. Go live today.
+              </h2>
+              <p style={{color:"var(--text-2)",fontSize:15,lineHeight:1.65}}>
+                Pre-trained knowledge base, FAQ flows, and lead capture for the 5 verticals we know best.
+              </p>
+            </div>
+            <button onClick={()=>setPage("/templates")} className="btn btn-ghost">Browse templates <Icon name="arrow" size={14}/></button>
+          </div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:16}}>
+            {verticals.map(v=>(
+              <button key={v.id} onClick={()=>setPage("/templates")} className="tpl-card" style={{textAlign:"left",cursor:"pointer"}}>
+                <div className="tpl-icon" style={{background:"var(--brand-soft)",marginBottom:14}}><Icon name={v.icon} size={24}/></div>
+                <div style={{fontWeight:700,fontSize:15,color:"var(--text)",marginBottom:4}}>{v.name}</div>
+                <div style={{fontSize:13,color:"var(--text-2)",lineHeight:1.5}}>{v.tag}</div>
+                <div style={{marginTop:14,fontSize:12.5,color:"var(--brand)",fontWeight:700,display:"inline-flex",alignItems:"center",gap:4}}>Preview demo <Icon name="arrow" size={12}/></div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TRUST / SECURITY ROW */}
+      <section className="section">
+        <div className="max-w-7xl mx-auto" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:48,alignItems:"center"}}>
+          <div>
+            <div className="eyebrow">Trust &amp; Security</div>
+            <h2 className="display" style={{fontSize:"clamp(1.7rem,3vw,2.2rem)",fontWeight:800,marginTop:8,marginBottom:14,lineHeight:1.15}}>
+              Built for compliance. Designed for SMB peace of mind.
+            </h2>
+            <p style={{color:"var(--text-2)",fontSize:15,lineHeight:1.7,marginBottom:18}}>
+              We process customer data under the DPDP Act 2023. Conversations stay encrypted in transit. AI answers go through configurable guardrails so your bot never quotes a wrong GST rate or makes a price commitment without owner approval.
+            </p>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:10,marginBottom:20}}>
+              {[
+                ["🇮🇳","DPDP Act 2023 aligned"],
+                ["🔒","TLS 1.3 + AES-GCM at rest"],
+                ["🛡️","Owner-approval for price answers"],
+                ["📊","Confidence scoring per reply"],
+                ["🗑️","Data export & delete on request"],
+                ["⚡","No model training on your data"],
+              ].map(([e,t])=>(
+                <div key={t} style={{display:"flex",gap:10,alignItems:"center",padding:"10px 12px",background:"var(--paper-2)",borderRadius:10,border:"1px solid var(--line)"}}>
+                  <span style={{fontSize:18}}>{e}</span>
+                  <span style={{fontSize:13.5,fontWeight:600,color:"var(--text)"}}>{t}</span>
+                </div>
+              ))}
+            </div>
+            <button onClick={()=>setPage("/security")} className="btn btn-ghost">Read full security page <Icon name="arrow" size={14}/></button>
+          </div>
+          <div className="card" style={{padding:24,background:"linear-gradient(155deg,#0B0B1A 0%,#1F1F3D 100%)",color:"#fff",border:"none"}}>
+            <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:18}}>
+              <div style={{width:36,height:36,borderRadius:9,background:"rgba(16,185,129,0.18)",display:"flex",alignItems:"center",justifyContent:"center"}}>🛡️</div>
+              <div>
+                <div style={{fontWeight:700,fontSize:14}}>AI Guardrail · live preview</div>
+                <div style={{fontSize:11.5,color:"rgba(255,255,255,0.5)"}}>How Vaani prevents a bad answer</div>
+              </div>
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:12}}>
+              <div style={{background:"rgba(255,255,255,0.05)",border:"1px solid rgba(255,255,255,0.08)",borderRadius:10,padding:"10px 12px",fontSize:13}}>
+                <span style={{color:"rgba(255,255,255,0.55)",fontSize:11,fontWeight:600}}>USER</span><br/>
+                Mera maintenance package ke liye total kitna lagega aap?
+              </div>
+              <div style={{background:"rgba(245,158,11,0.12)",border:"1px solid rgba(245,158,11,0.3)",borderRadius:10,padding:"10px 12px",fontSize:13}}>
+                <span style={{color:"#FCD34D",fontSize:11,fontWeight:700}}>⚠ GUARDRAIL · price commitment</span><br/>
+                <span style={{color:"rgba(255,255,255,0.85)"}}>Sir, exact pricing aapki firm size pe depend karega. Main team ko abhi connect karta hu — 5 minute mein call back milegi. Phone confirm karein?</span>
+              </div>
+              <div style={{background:"rgba(16,185,129,0.12)",border:"1px solid rgba(16,185,129,0.3)",borderRadius:10,padding:"10px 12px",fontSize:12,color:"rgba(255,255,255,0.78)",display:"flex",gap:8,alignItems:"center"}}>
+                <span>✓</span> Owner notified on WhatsApp · Confidence: 0.62 (below 0.80 → escalated)
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* TESTIMONIALS */}
-      <section style={{padding:"80px 16px",background:"white"}}>
-        <div className="max-w-5xl mx-auto">
-          <div style={{textAlign:"center",marginBottom:48}}>
-            <div style={{fontSize:13,color:"#7C3AED",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>REAL BUSINESSES, REAL RESULTS</div>
-            <h2 className="display" style={{fontSize:"clamp(1.6rem,3.5vw,2.4rem)",fontWeight:800}}>Jaipur ke Businesses की <span style={{color:"#F59E0B"}}>Success Stories</span></h2>
+      <section className="section" style={{background:"var(--paper-2)"}}>
+        <div className="max-w-6xl mx-auto">
+          <div style={{textAlign:"center",marginBottom:40}}>
+            <div className="eyebrow">Real Indian SMBs</div>
+            <h2 className="display" style={{fontSize:"clamp(1.7rem,3vw,2.2rem)",fontWeight:800,marginTop:8}}>Operators who'd never used a chatbot before.</h2>
           </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:24}}>
-            {testimonials.map((t,i)=>(
-              <div key={i} className="card-hover" style={{background:"#FAFAFE",border:"1px solid #EDE9FE",borderRadius:16,padding:28}}>
-                <div style={{marginBottom:12}}>{"⭐".repeat(t.stars)}</div>
-                <p className="hindi" style={{color:"#374151",lineHeight:1.7,marginBottom:16,fontSize:14}}>"{t.text}"</p>
-                <div>
-                  <div style={{fontWeight:700,color:"#0F0A1E",fontSize:14}}>{t.name}</div>
-                  <div style={{fontSize:12,color:"#7C3AED"}}>{t.biz}</div>
+          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:18}}>
+            {[
+              { name:"Ramesh Agarwal", biz:"GST consultant, Jaipur", text:"Pehle har inquiry phone pe lena padta tha. Ab Vaani 60+ messages din mein khud handle karti hai. CA hone ke nate, mujhe surety chahiye thi ki GST rate galat na bole — confidence score wala feature kaam ka hai." },
+              { name:"Dr. Sunil Gupta", biz:"Family Clinic, Malviya Nagar", text:"Receptionist ki workload aadhi ho gayi. Appointment booking, doctor schedule, prescription pickup — sab WhatsApp pe automatic. ₹2,499 mein, full reception ki ek tihai cost." },
+              { name:"Priya Sharma", biz:"Sharma Beauty Lounge", text:"Saturday traffic ke time main client missed call par reply nahi kar paati thi. Vaani ne pichhle mahine 38 bookings nikali — har ek pe stylist preference, package, time slot capture hua." },
+            ].map((t,i)=>(
+              <div key={i} className="card" style={{padding:24}}>
+                <div style={{color:"var(--warn)",fontSize:13,letterSpacing:2,marginBottom:10}}>★★★★★</div>
+                <p style={{fontSize:14,color:"var(--text)",lineHeight:1.65,marginBottom:14}}>"{t.text}"</p>
+                <div style={{display:"flex",alignItems:"center",gap:10}}>
+                  <div style={{width:38,height:38,borderRadius:"50%",background:"linear-gradient(135deg,#4F46E5,#6366F1)",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:14}}>{t.name[0]}</div>
+                  <div>
+                    <div style={{fontWeight:700,fontSize:13.5}}>{t.name}</div>
+                    <div style={{fontSize:12,color:"var(--text-3)"}}>{t.biz}</div>
+                  </div>
                 </div>
               </div>
             ))}
@@ -407,748 +580,1313 @@ const Landing = ({ setPage }) => {
       </section>
 
       {/* CTA */}
-      <section style={{padding:"72px 16px",background:"linear-gradient(135deg,#0F0A1E,#3B1A72)"}}>
-        <div style={{textAlign:"center",maxWidth:600,margin:"0 auto"}}>
-          <h2 className="display" style={{fontSize:"clamp(1.8rem,4vw,2.8rem)",fontWeight:900,color:"white",marginBottom:16}}>
-            अभी शुरू करें, <span style={{color:"#F59E0B"}}>मुफ़्त में</span>
+      <section style={{padding:"64px 16px",background:"linear-gradient(135deg,#0B0B1A,#1F1F3D)"}}>
+        <div style={{maxWidth:680,margin:"0 auto",textAlign:"center"}}>
+          <h2 className="display" style={{fontSize:"clamp(1.8rem,3.4vw,2.5rem)",fontWeight:800,color:"#fff",marginBottom:12,lineHeight:1.15}}>
+            15 minutes to your first bot. ₹999 to keep it.
           </h2>
-          <p className="hindi" style={{color:"rgba(255,255,255,0.6)",marginBottom:32,fontSize:16}}>Credit card की ज़रूरत नहीं। 5 मिनट में setup।</p>
-          <button onClick={()=>setPage("/business")} style={{background:"linear-gradient(135deg,#F59E0B,#D97706)",color:"#1C0A00",borderRadius:12,padding:"16px 40px",fontWeight:800,fontSize:17,boxShadow:"0 8px 40px rgba(245,158,11,0.5)",cursor:"pointer"}}>
-            Free Trial शुरू करें
-          </button>
+          <p style={{color:"rgba(255,255,255,0.65)",fontSize:15,marginBottom:28,lineHeight:1.65}}>
+            Pick a template. Connect a WhatsApp number. Edit five FAQs. Go live with confidence.
+          </p>
+          <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
+            <a href="https://wa.me/919352115498?text=I%20want%20to%20start%20Vaani" target="_blank" rel="noopener noreferrer" className="btn btn-wa">
+              <Icon name="whats" size={16}/> Start on WhatsApp
+            </a>
+            <button onClick={()=>setPage("/dashboard")} className="btn btn-ghost-dark">
+              Open live dashboard demo
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer style={{background:"#0F0A1E",padding:"48px 16px 24px",color:"rgba(255,255,255,0.5)"}}>
+      <Footer/>
+    </div>
+  );
+};
+
+// ─── PRICING COMPARISON SNAPSHOT ─────────────────────────────────────────────
+const PricingCompareSnapshot = () => {
+  const rows = [
+    { label:"Plan / Tier", vaani:"Growth", intercom:"Fin AI", zendesk:"Suite Team", wati:"Pro" },
+    { label:"Headline price (2 agents)", vaani:"₹2,499/mo", intercom:"$58 + usage", zendesk:"$110/mo", wati:"$99/mo" },
+    { label:"Variable per-conv. fee", vaani:"None", intercom:"$0.99/resolved", zendesk:"AI add-on", wati:"~20% Meta markup" },
+    { label:"Auth msg markup (WhatsApp)", vaani:"At Meta rate", intercom:"n/a", zendesk:"n/a", wati:"Up to 257%" },
+    { label:"Est. monthly cost · 2,000 chats", vaani:"₹2,499", intercom:"₹40,000+", zendesk:"₹12,500+ AI", wati:"₹9,400+" },
+    { label:"Billing currency", vaani:"INR", intercom:"USD", zendesk:"USD", wati:"USD" },
+  ];
+  return (
+    <div className="card" style={{overflow:"hidden"}}>
+      <div className="compare-row">
+        {["","Vaani Pro","Intercom Fin","Zendesk AI","WATI"].map((h,i)=>(
+          <div key={i} className={`compare-cell head ${i===1?"vaani":""}`} style={i===0?{background:"#fff"}:{}}>
+            {h}
+            {i===1 && <span className="badge b-ok" style={{marginLeft:6}}>Flat INR</span>}
+          </div>
+        ))}
+      </div>
+      {rows.map((r,i)=>(
+        <div key={i} className="compare-row">
+          <div className="compare-cell" style={{fontWeight:600,color:"var(--text-2)",background:"var(--paper-2)"}}>{r.label}</div>
+          <div className="compare-cell vaani">{r.vaani}</div>
+          <div className="compare-cell hide-sm">{r.intercom}</div>
+          <div className="compare-cell hide-md">{r.zendesk}</div>
+          <div className="compare-cell hide-sm">{r.wati}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+// ─── PRICING PAGE ────────────────────────────────────────────────────────────
+const PricingPage = ({ setPage }) => {
+  const [annual, setAnnual] = useState(false);
+  const [chats, setChats] = useState(2000);
+  const plans = [
+    { name:"Starter", price:999, annual:830, tagline:"Your first AI assistant", color:"var(--text-2)",
+      feat:["1 WhatsApp number","500 conversations / month","Knowledge base — up to 50 FAQs","Lead capture CRM (200 contacts/mo)","2 broadcast campaigns / mo","Weekly summary email"] },
+    { name:"Growth", price:2499, annual:2082, tagline:"AI-powered sales + support team", color:"var(--brand)", popular:true,
+      feat:["2 WhatsApp numbers","2,000 conversations / month","Unlimited FAQs + doc upload + URL scrape","Full lead CRM + pipeline view","10 broadcasts/mo + drip sequences","Knowledge gap alerts","Google Sheets / Zoho / HubSpot sync","3 team members"] },
+    { name:"Pro", price:4999, annual:4165, tagline:"Full AI control center", color:"var(--ink)",
+      feat:["5 WhatsApp numbers + website + Instagram","Unlimited conversations","Multi-business / multi-location","Advanced automation (if-then)","Payment links (Razorpay/UPI)","White-label option","API + webhooks","Dedicated onboarding call"] },
+    { name:"Agency", price:14999, annual:12499, tagline:"Reseller console", color:"var(--warn)",
+      feat:["Manage up to 10 client bots","White-label client dashboard","Custom domain","Bill clients via Vaani","Revenue-share model","Priority support"] },
+  ];
+
+  // Cost estimator
+  const competitorCost = (chats) => ({
+    vaani: chats <= 500 ? 999 : chats <= 2000 ? 2499 : 4999,
+    intercom: Math.round( (29 + chats * 0.99) * 86 ),   // USD → INR estimate
+    zendesk: Math.round( (55 + Math.max(0, chats - 500) * 0.20) * 86 ),
+    wati: Math.round( (99 + chats * 0.05) * 86 ),
+    haptik: chats <= 2000 ? 10000 : 10000 + (chats - 2000) * 4,
+  });
+  const costs = competitorCost(chats);
+
+  return (
+    <div>
+      <section className="hero-bg hero-grid" style={{padding:"56px 16px 48px"}}>
+        <div className="max-w-5xl mx-auto" style={{textAlign:"center"}}>
+          <span className="chip-dark" style={{marginBottom:14}}>💰 Pricing built for Indian SMB budgets</span>
+          <h1 className="display hero-h1" style={{fontSize:"clamp(2rem,4vw,3rem)",fontWeight:800,marginBottom:14,lineHeight:1.1}}>
+            Flat ₹. No per-resolution math.
+          </h1>
+          <p className="hero-sub" style={{fontSize:16,maxWidth:600,margin:"0 auto",lineHeight:1.6}}>
+            Pick a plan. Use it. Cancel anytime. Auth message charges pass through at Meta's rate — no Vaani markup.
+          </p>
+          <div style={{marginTop:24,display:"inline-flex",background:"rgba(255,255,255,0.08)",padding:4,borderRadius:10,border:"1px solid rgba(255,255,255,0.14)"}}>
+            <button onClick={()=>setAnnual(false)} style={{background:!annual?"#fff":"transparent",color:!annual?"var(--text)":"rgba(255,255,255,0.75)",border:"none",padding:"7px 18px",borderRadius:7,fontWeight:700,fontSize:13,cursor:"pointer"}}>Monthly</button>
+            <button onClick={()=>setAnnual(true)} style={{background:annual?"#fff":"transparent",color:annual?"var(--text)":"rgba(255,255,255,0.75)",border:"none",padding:"7px 18px",borderRadius:7,fontWeight:700,fontSize:13,cursor:"pointer"}}>Annual <span style={{color:"#10B981",fontSize:11,marginLeft:4}}>−17%</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{background:"var(--paper-2)"}}>
+        <div className="max-w-7xl mx-auto" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:16}}>
+          {plans.map((p,i)=>(
+            <div key={i} className="card" style={{padding:24,position:"relative",border:p.popular?"2px solid var(--brand)":"1px solid var(--line)",transform:p.popular?"translateY(-6px)":"none"}}>
+              {p.popular && <span style={{position:"absolute",top:-12,left:24,background:"var(--brand)",color:"#fff",fontSize:11,fontWeight:700,padding:"3px 12px",borderRadius:6}}>Most popular</span>}
+              <div style={{fontSize:12.5,fontWeight:700,color:p.color,letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:6}}>{p.name}</div>
+              <div style={{fontSize:13,color:"var(--text-2)",marginBottom:14}}>{p.tagline}</div>
+              <div style={{display:"flex",alignItems:"baseline",gap:4,marginBottom:18}}>
+                <span className="display" style={{fontSize:34,fontWeight:800,color:"var(--text)"}}>₹{(annual?p.annual:p.price).toLocaleString('en-IN')}</span>
+                <span style={{fontSize:13,color:"var(--text-3)"}}>/mo</span>
+              </div>
+              <button onClick={()=>setPage("/dashboard")} className={p.popular?"btn btn-primary":"btn btn-ghost"} style={{width:"100%",marginBottom:16}}>
+                {p.popular ? "Start Growth" : `Choose ${p.name}`}
+              </button>
+              <div style={{display:"flex",flexDirection:"column",gap:8}}>
+                {p.feat.map((f,j)=>(
+                  <div key={j} style={{display:"flex",gap:8,alignItems:"flex-start",fontSize:13,color:"var(--text-2)"}}>
+                    <span style={{color:"var(--accent-2)",fontWeight:700,marginTop:1}}>✓</span><span>{f}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* COST ESTIMATOR */}
+      <section className="section">
         <div className="max-w-6xl mx-auto">
-          <div style={{display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:32,marginBottom:32}}>
-            <div>
-              <div className="display" style={{color:"white",fontWeight:800,fontSize:20,marginBottom:8}}>वाणी AI <span style={{color:"#F59E0B"}}>Pro</span></div>
-              <p style={{fontSize:13,lineHeight:1.7,maxWidth:260}}>TCC AI Voice Desk by The Consulting Crew. Compliance, taxation and digital growth for Indian MSMEs. Since 2019, Jaipur.</p>
-              <p style={{fontSize:12,lineHeight:1.7,maxWidth:260,marginTop:10,color:"rgba(255,255,255,0.4)"}}>Operated by Paise Ki Pathshala Pvt Ltd<br/>CIN U69200RJ2026PTC111856<br/>GSTIN 08ABJCP7313N1ZD</p>
+          <div style={{textAlign:"center",marginBottom:32}}>
+            <div className="eyebrow">Cost estimator</div>
+            <h2 className="display" style={{fontSize:"clamp(1.6rem,2.8vw,2.1rem)",fontWeight:800,marginTop:8,marginBottom:8}}>What 2,000 chats actually costs.</h2>
+            <p style={{color:"var(--text-2)",fontSize:14.5,maxWidth:560,margin:"0 auto"}}>Move the slider. See where each platform lands. USD prices converted at ₹86/$.</p>
+          </div>
+
+          <div className="card" style={{padding:28}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
+              <label style={{fontSize:13,fontWeight:600,color:"var(--text-2)"}}>Monthly conversations</label>
+              <span className="mono" style={{fontSize:18,fontWeight:700,color:"var(--brand)"}}>{chats.toLocaleString('en-IN')}</span>
             </div>
-            {[
-              ["Product", [
-                {label:"Features", href:"#/"}, {label:"Pricing", href:"#/"},
-                {label:"Integrations", href:"#/"}, {label:"Changelog", href:"#/"}
-              ]],
-              ["Company", [
-                {label:"About", href:"#/"}, {label:"Blog", href:"#/"},
-                {label:"Careers", href:"#/"}, {label:"Contact", href:"mailto:info@consultingcrew.in"}
-              ]],
-              ["Legal", [
-                {label:"Privacy Policy", href:"/privacy.html"},
-                {label:"Terms of Service", href:"/terms.html"},
-                {label:"Refund Policy", href:"/terms.html#6-refunds"}
-              ]]
-            ].map(([cat,links])=>(
-              <div key={cat}>
-                <div style={{color:"white",fontWeight:700,marginBottom:12,fontSize:13}}>{cat}</div>
-                {links.map(l=>(
-                  <a key={l.label} href={l.href} style={{fontSize:13,marginBottom:8,display:"block",color:"inherit",textDecoration:"none"}} className="hover:text-white transition-colors">{l.label}</a>
-                ))}
-              </div>
-            ))}
-            <div>
-              <div style={{color:"white",fontWeight:700,marginBottom:12,fontSize:13}}>Also from TCC</div>
+            <input type="range" min="100" max="10000" step="100" value={chats} onChange={e=>setChats(parseInt(e.target.value))} style={{width:"100%",accentColor:"var(--brand)"}}/>
+            <div style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"var(--text-3)",marginTop:2}}>
+              <span>100</span><span>2.5k</span><span>5k</span><span>7.5k</span><span>10k</span>
+            </div>
+
+            <div style={{marginTop:28,display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:12}}>
               {[
-                {label:"The Consulting Crew", url:"https://consultingcrew.in"},
-                {label:"TCC Digital Hub", url:"https://tcc-digital-hub.netlify.app"},
-                {label:"Paise Ki Pathshala", url:"https://paise-ki-pathshala.netlify.app"},
-              ].map(l=>(
-                <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" style={{fontSize:13,marginBottom:8,display:"block",color:"inherit",textDecoration:"none"}} className="hover:text-white transition-colors">{l.label}</a>
+                { name:"Vaani Pro", cost:costs.vaani, color:"var(--brand)", bg:"var(--brand-soft)", note:"Flat INR" },
+                { name:"Intercom Fin", cost:costs.intercom, color:"#DC2626", bg:"#FEE2E2", note:"USD + $0.99/res" },
+                { name:"Zendesk AI", cost:costs.zendesk, color:"#B45309", bg:"#FEF3C7", note:"$/agent + AI" },
+                { name:"WATI Pro", cost:costs.wati, color:"#0F766E", bg:"#CCFBF1", note:"+ Meta markup" },
+                { name:"Haptik SMB", cost:costs.haptik, color:"#6D28D9", bg:"#EDE9FE", note:"₹10k base" },
+              ].map(c=>(
+                <div key={c.name} style={{padding:16,borderRadius:12,background:c.bg,border:`1px solid ${c.color}33`}}>
+                  <div style={{fontSize:11.5,fontWeight:700,color:c.color,letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:6}}>{c.name}</div>
+                  <div className="mono" style={{fontSize:20,fontWeight:800,color:c.color}}>₹{c.cost.toLocaleString('en-IN')}</div>
+                  <div style={{fontSize:11,color:"var(--text-2)",marginTop:4}}>{c.note}</div>
+                </div>
               ))}
             </div>
-          </div>
-          <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",paddingTop:20,marginBottom:16,display:"flex",flexWrap:"wrap",gap:14,alignItems:"center",justifyContent:"center",fontSize:12,color:"rgba(255,255,255,0.65)"}}>
-            <span style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(34,197,94,0.12)",border:"1px solid rgba(34,197,94,0.35)",color:"#86efac",padding:"6px 12px",borderRadius:999,fontWeight:600}}>🔒 TLS/HTTPS Secure</span>
-            <span style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(124,58,237,0.16)",border:"1px solid rgba(167,139,250,0.45)",color:"#c4b5fd",padding:"6px 12px",borderRadius:999,fontWeight:600}}>🛡️ Client-side AES-GCM ready</span>
-            <span style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(245,158,11,0.14)",border:"1px solid rgba(245,158,11,0.35)",color:"#fcd34d",padding:"6px 12px",borderRadius:999,fontWeight:600}}>🇮🇳 DPDP Act 2023 aligned</span>
-            <span style={{display:"inline-flex",alignItems:"center",gap:6,background:"rgba(255,255,255,0.06)",border:"1px solid rgba(255,255,255,0.15)",padding:"6px 12px",borderRadius:999,fontWeight:600}}>📞 24×7 grievance: +91 93521 15498</span>
-          </div>
-          <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8,alignItems:"center"}}>
-            <span style={{fontSize:12}}>© 2026 वाणी AI Pro — The Consulting Crew, Jaipur</span>
-            <span style={{fontSize:12}}>info@consultingcrew.in | +91 93521 15498 | 0141-4489577</span>
-          </div>
-          <div style={{textAlign:"center",marginTop:14,fontSize:11,color:"rgba(255,255,255,0.35)",letterSpacing:"0.05em"}}>
-            v1.0 Production — Apr 2026
+
+            <div style={{marginTop:18,padding:"12px 16px",background:"#FEF3C7",borderRadius:10,fontSize:12.5,color:"#92400E",border:"1px solid #FDE68A"}}>
+              <b>Note:</b> Estimates use public list pricing and typical SMB resolution rates. Real bills can run higher with agent seats, premium add-ons, and Meta authentication markup. Vaani's number is the actual ceiling on your plan.
+            </div>
           </div>
         </div>
-      </footer>
+      </section>
+
+      {/* DETAILED COMPARISON */}
+      <section className="section" style={{background:"var(--paper-2)"}}>
+        <div className="max-w-7xl mx-auto">
+          <div style={{textAlign:"center",marginBottom:24}}>
+            <div className="eyebrow">Full comparison</div>
+            <h2 className="display" style={{fontSize:"clamp(1.6rem,2.8vw,2rem)",fontWeight:800,marginTop:8}}>Feature-by-feature, what the SMB gets.</h2>
+          </div>
+          <div className="card" style={{overflow:"hidden"}}>
+            <FullPricingCompare/>
+          </div>
+        </div>
+      </section>
+
+      <Footer/>
     </div>
   );
 };
 
-// ─── SUPER ADMIN DASHBOARD ────────────────────────────────────────────────────
-const AdminDashboard = () => {
-  const [activeSidebar, setActiveSidebar] = useState("overview");
-  const businesses = [
-    { name:"The Consulting Crew", owner:"Team TCC", plan:"Enterprise", msgs:28400, leads:891, status:"Active" },
-    { name:"Paise Ki Pathshala", owner:"Education Team", plan:"Pro", msgs:12840, leads:342, status:"Active" },
-    { name:"Sharma Real Estate", owner:"Rajesh Sharma", plan:"Pro", msgs:9800, leads:278, status:"Active" },
-    { name:"Rajputana Hotel", owner:"Vikram Singh Rathore", plan:"Basic", msgs:5200, leads:124, status:"Active" },
-    { name:"Jaipur Fabrics", owner:"Meena Devi", plan:"Basic", msgs:3600, leads:92, status:"Active" },
-    { name:"Rajasthan Tours & Travels", owner:"Aman Meena", plan:"Free", msgs:480, leads:18, status:"Trial" },
+const FullPricingCompare = () => {
+  const Y = () => <span style={{color:"var(--accent-2)",fontWeight:700}}>✓</span>;
+  const N = () => <span style={{color:"var(--text-3)"}}>—</span>;
+  const W = (t) => <span style={{color:"var(--warn)",fontWeight:600,fontSize:12}}>{t}</span>;
+  const rows = [
+    ["Native WhatsApp Business API", <Y/>, <Y/>, <Y/>, <Y/>],
+    ["INR billing", <Y/>, <N/>, <N/>, <N/>],
+    ["Flat predictable price (no per-res)", <Y/>, <N/>, <N/>, <N/>],
+    ["Per-conversation surcharge", <N/>, W("$0.99"), W("AI add-on"), W("Meta markup")],
+    ["Auth msg markup", "Meta rate", "—", "—", W("Up to 257%")],
+    ["Built-in lead CRM", <Y/>, <N/>, "via Zendesk", <N/>],
+    ["Knowledge gap analytics", <Y/>, <Y/>, "Enterprise", <N/>],
+    ["Vertical templates (Indian SMB)", <Y/>, <N/>, <N/>, <N/>],
+    ["Hindi / Hinglish support", <Y/>, "95 langs", <Y/>, "limited"],
+    ["AI safety guardrails (configurable)", <Y/>, <Y/>, "Enterprise", <N/>],
+    ["Owner WhatsApp notification on hot lead", <Y/>, <N/>, <N/>, <N/>],
+    ["15-min onboarding", <Y/>, "1 hr setup", "complex", "complex"],
+    ["Multi-business / agency console", <Y/>, "Enterprise", "Enterprise", "limited"],
+    ["DPDP Act 2023 alignment", <Y/>, "GDPR only", "GDPR only", "unclear"],
   ];
-  const monthlyData = [
-    {month:"Oct",val:52},
-    {month:"Nov",val:68},
-    {month:"Dec",val:78},
-    {month:"Jan",val:95},
-    {month:"Feb",val:115},
-    {month:"Mar",val:142},
-  ];
-  const maxVal = Math.max(...monthlyData.map(d=>d.val));
-
-  const planBadge = (plan) => {
-    const m = {Free:"badge-free",Basic:"badge-basic",Pro:"badge-pro",Enterprise:"badge-enterprise"};
-    return <span className={`${m[plan]||"badge-free"} px-2 py-1 rounded-md text-xs font-bold`}>{plan}</span>;
-  };
-
-  const sideItems = [
-    {id:"overview",icon:"chart",label:"Overview"},
-    {id:"businesses",icon:"building",label:"Businesses"},
-    {id:"users",icon:"users",label:"Users"},
-    {id:"revenue",icon:"rupee",label:"Revenue"},
-    {id:"messages",icon:"msg",label:"Messages"},
-    {id:"control",icon:"globe",label:"Control Center"},
-    {id:"settings",icon:"gear",label:"Settings"},
-  ];
-
   return (
-    <div style={{display:"flex",minHeight:"calc(100vh - 64px)"}}>
-      {/* Sidebar */}
-      <div className="admin-sidebar hidden md:block" style={{position:"sticky",top:64,height:"calc(100vh - 64px)",overflowY:"auto"}}>
-        <div style={{padding:"20px 16px"}}>
-          <div style={{color:"rgba(255,255,255,0.4)",fontSize:10,fontWeight:700,letterSpacing:"0.15em",marginBottom:12,padding:"0 4px"}}>MAIN NAVIGATION</div>
-          {sideItems.map(item=>(
-            <div key={item.id} onClick={()=>setActiveSidebar(item.id)}
-              className={`sidebar-item ${activeSidebar===item.id?"active":""}`}
-              style={{color: activeSidebar===item.id?"#A78BFA":"rgba(255,255,255,0.55)", marginBottom:2}}>
-              <Icon name={item.icon} size={16}/>
-              <span style={{fontSize:13,fontWeight:500}}>{item.label}</span>
-            </div>
-          ))}
-          <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",margin:"20px 0",paddingTop:20}}>
-            <div style={{color:"rgba(255,255,255,0.4)",fontSize:10,fontWeight:700,letterSpacing:"0.15em",marginBottom:12,padding:"0 4px"}}>QUICK STATS</div>
-            <div style={{padding:"12px 12px",background:"rgba(124,58,237,0.2)",borderRadius:10,border:"1px solid rgba(124,58,237,0.3)"}}>
-              <div style={{fontSize:11,color:"rgba(255,255,255,0.5)",marginBottom:4}}>Today's Revenue</div>
-              <div style={{fontWeight:800,color:"#F59E0B",fontSize:18}}>₹12,400</div>
-              <div style={{fontSize:11,color:"#22C55E",marginTop:2}}>↑ 18% vs yesterday</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="dashboard-main" style={{marginLeft:240,flex:1,padding:28,minWidth:0,background:"#F8F5FF"}}>
-        {/* Header */}
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:28,flexWrap:"wrap",gap:12}}>
-          <div>
-            <h1 style={{fontWeight:800,fontSize:22,color:"#0F0A1E"}}>Super Admin Dashboard</h1>
-            <p style={{color:"#6B7280",fontSize:13,marginTop:2}}>वाणी AI Pro — Platform Overview</p>
-          </div>
-          <div style={{display:"flex",gap:8}}>
-            <div style={{background:"white",border:"1px solid #EDE9FE",borderRadius:8,padding:"8px 14px",fontSize:13,color:"#374151"}}>April 2026</div>
-            <div style={{background:"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",borderRadius:8,padding:"8px 14px",fontSize:13,fontWeight:600,cursor:"pointer"}}>+ New Business</div>
-          </div>
-        </div>
-
-        {/* KPI Cards */}
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(180px,1fr))",gap:16,marginBottom:28}}>
-          {[
-            {icon:"building",label:"Total Businesses",val:"47",sub:"+5 this month",color:"#7C3AED",bg:"#1E1535"},
-            {icon:"users",label:"Total Users",val:"1,284",sub:"+128 this month",color:"#06B6D4",bg:"#0C1E2A"},
-            {icon:"rupee",label:"Monthly Revenue",val:"₹3,42,500",sub:"+23% vs last month",color:"#F59E0B",bg:"#241500"},
-            {icon:"msg",label:"Messages Sent",val:"89,432",sub:"Last 30 days",color:"#22C55E",bg:"#0A1F10"},
-          ].map((k,i)=>(
-            <div key={i} className="kpi-card" style={{background:`linear-gradient(145deg,${k.bg},#0F0A1E)`}}>
-              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
-                <div>
-                  <div style={{fontSize:11,color:"rgba(255,255,255,0.45)",marginBottom:8,fontWeight:600,letterSpacing:"0.05em"}}>{k.label.toUpperCase()}</div>
-                  <div style={{fontSize:24,fontWeight:900,color:k.color}}>{k.val}</div>
-                  <div style={{fontSize:11,color:"#22C55E",marginTop:4}}>↑ {k.sub}</div>
-                </div>
-                <div style={{fontSize:26,opacity:0.4}}><Icon name={k.icon} size={28}/></div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Chart + Mini stats */}
-        <div style={{display:"grid",gridTemplateColumns:"2fr 1fr",gap:20,marginBottom:28}}>
-          {/* Bar Chart */}
-          <div style={{background:"white",borderRadius:16,padding:24,border:"1px solid #EDE9FE"}}>
-            <div style={{display:"flex",justifyContent:"space-between",marginBottom:24}}>
-              <div>
-                <h3 style={{fontWeight:700,color:"#0F0A1E",fontSize:15}}>Revenue Growth</h3>
-                <p style={{fontSize:12,color:"#9CA3AF"}}>Oct 2024 – Mar 2026</p>
-              </div>
-              <div style={{background:"#EDE9FE",borderRadius:8,padding:"4px 12px",fontSize:12,color:"#7C3AED",fontWeight:700}}>+173%</div>
-            </div>
-            <div style={{display:"flex",alignItems:"flex-end",gap:8,height:140}}>
-              {monthlyData.map((d,i)=>(
-                <div key={i} style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
-                  <div style={{fontSize:10,color:"#9CA3AF",fontWeight:600}}>₹{d.val}k</div>
-                  <div className="bar" style={{width:"100%",height:`${(d.val/maxVal)*110}px`,borderRadius:"6px 6px 0 0",background:i===monthlyData.length-1?"linear-gradient(180deg,#7C3AED,#5B21B6)":"linear-gradient(180deg,#A78BFA,#C4B5FD)"}}/>
-                  <div style={{fontSize:11,color:"#6B7280"}}>{d.month}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-          {/* Plan Distribution */}
-          <div style={{background:"white",borderRadius:16,padding:24,border:"1px solid #EDE9FE"}}>
-            <h3 style={{fontWeight:700,color:"#0F0A1E",fontSize:15,marginBottom:16}}>Plan Distribution</h3>
-            {[{plan:"Enterprise",count:8,color:"#F59E0B"},{plan:"Pro",count:19,color:"#7C3AED"},{plan:"Basic",count:14,color:"#06B6D4"},{plan:"Free",count:6,color:"#9CA3AF"}].map((p,i)=>(
-              <div key={i} style={{marginBottom:14}}>
-                <div style={{display:"flex",justifyContent:"space-between",marginBottom:4}}>
-                  <span style={{fontSize:12,fontWeight:600,color:"#374151"}}>{p.plan}</span>
-                  <span style={{fontSize:12,color:"#6B7280"}}>{p.count} biz</span>
-                </div>
-                <div style={{height:8,background:"#F3F4F6",borderRadius:4,overflow:"hidden"}}>
-                  <div style={{height:"100%",width:`${(p.count/47)*100}%`,background:p.color,borderRadius:4,transition:"width 0.8s ease"}}/>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Businesses Table */}
-        <div style={{background:"white",borderRadius:16,border:"1px solid #EDE9FE",overflow:"hidden"}}>
-          <div style={{padding:"16px 20px",borderBottom:"1px solid #EDE9FE",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-            <h3 style={{fontWeight:700,color:"#0F0A1E",fontSize:15}}>Registered Businesses</h3>
-            <input placeholder="🔍 Search..." style={{border:"1px solid #EDE9FE",borderRadius:8,padding:"6px 12px",fontSize:13,outline:"none",width:180}}/>
-          </div>
-          <div style={{overflowX:"auto"}}>
-            <table style={{width:"100%",borderCollapse:"collapse",fontSize:13}}>
-              <thead>
-                <tr style={{background:"#FAFAFE"}}>
-                  {["Business","Owner","Plan","Messages","Leads","Status","Action"].map(h=>(
-                    <th key={h} style={{padding:"10px 16px",textAlign:"left",color:"#6B7280",fontWeight:700,fontSize:11,letterSpacing:"0.05em",whiteSpace:"nowrap"}}>{h.toUpperCase()}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {businesses.map((b,i)=>(
-                  <tr key={i} className="tbl-row">
-                    <td style={{padding:"12px 16px",fontWeight:600,color:"#0F0A1E"}}>{b.name}</td>
-                    <td style={{padding:"12px 16px",color:"#6B7280"}}>{b.owner}</td>
-                    <td style={{padding:"12px 16px"}}>{planBadge(b.plan)}</td>
-                    <td style={{padding:"12px 16px",color:"#374151"}}>{b.msgs.toLocaleString('en-IN')}</td>
-                    <td style={{padding:"12px 16px",color:"#374151"}}>{b.leads}</td>
-                    <td style={{padding:"12px 16px"}}>
-                      <span style={{background:b.status==="Active"?"#DCFCE7":"#FEF3C7",color:b.status==="Active"?"#15803D":"#92400E",borderRadius:20,padding:"3px 10px",fontSize:11,fontWeight:700}}>{b.status}</span>
-                    </td>
-                    <td style={{padding:"12px 16px"}}>
-                      <button style={{background:"#EDE9FE",color:"#7C3AED",borderRadius:6,padding:"4px 12px",fontSize:11,fontWeight:700,cursor:"pointer",border:"none"}}>View</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Control Center quick-access tiles */}
-        <div style={{marginTop:28,background:"white",borderRadius:16,padding:24,border:"1px solid #EDE9FE"}}>
-          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16,flexWrap:"wrap",gap:8}}>
-            <h3 style={{fontWeight:800,color:"#0F0A1E",fontSize:15}}>Control Center — Live Surfaces</h3>
-            <span style={{fontSize:11,color:"#9CA3AF"}}>v1.0 Production — Apr 2026</span>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:14}}>
-            {[
-              { title:"TCC Digital Hub", url:"https://tcc-digital-hub.netlify.app/app-prototype/", color:"#7C3AED" },
-              { title:"Customer Chat", url:"https://vaani-ai-agent.netlify.app/", color:"#06B6D4" },
-              { title:"Consulting Crew", url:"https://consultingcrew.in", color:"#F59E0B" },
-              { title:"Paise Ki Pathshala", url:"https://rudraconsultantstax-design.github.io/paise-ki-pathshala/", color:"#22C55E" },
-              { title:"Pricing", url:"https://consultingcrew.in/pricing/", color:"#EF4444" },
-            ].map(t=>(
-              <a key={t.title} href={t.url} target="_blank" rel="noopener noreferrer" className="card-hover" style={{display:"block",padding:"14px 16px",borderRadius:12,background:"#FAFAFE",border:"1px solid #EDE9FE",textDecoration:"none",color:"inherit"}}>
-                <div style={{fontWeight:700,fontSize:13,color:"#0F0A1E",marginBottom:4}}>{t.title}</div>
-                <div style={{fontSize:11,color:t.color,fontWeight:600,wordBreak:"break-all"}}>{t.url} →</div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-// ─── BUSINESS PORTAL ─────────────────────────────────────────────────────────
-const BusinessPortal = () => {
-  const [activeSidebar, setActiveSidebar] = useState("dashboard");
-  const leads = [
-    { name:"Rahul Sharma", phone:"+91-9876543210", query:"GST filing ki details chahiye", type:"Hot", time:"10:24 AM", source:"Website" },
-    { name:"Priya Joshi", phone:"+91-8765432109", query:"2BHK flat Vaishali Nagar", type:"Warm", time:"09:41 AM", source:"WhatsApp" },
-    { name:"Mohan Lal", phone:"+91-7654321098", query:"marriage function booking", type:"Cold", time:"08:55 AM", source:"Website" },
-    { name:"Sunita Verma", phone:"+91-6543210987", query:"ITR filing ka process batao", type:"Hot", time:"08:12 AM", source:"WhatsApp" },
-    { name:"Arjun Singh", phone:"+91-5432109876", query:"Company registration karna hai", type:"Hot", time:"Yesterday", source:"Website" },
-  ];
-  const sideItems = [
-    {id:"dashboard",icon:"chart",label:"Dashboard"},
-    {id:"leads",icon:"leads",label:"Leads"},
-    {id:"conversations",icon:"msg",label:"Conversations"},
-    {id:"bookings",icon:"clock",label:"Bookings"},
-    {id:"analytics",icon:"trend",label:"Analytics"},
-    {id:"settings",icon:"gear",label:"Settings"},
-  ];
-  const leadBadge = (type) => {
-    const m = {Hot:"lead-hot",Warm:"lead-warm",Cold:"lead-cold"};
-    return <span className={`${m[type]} px-2 py-1 rounded-full text-xs font-bold`}>{type}</span>;
-  };
-  return (
-    <div style={{display:"flex",minHeight:"calc(100vh - 64px)"}}>
-      {/* Sidebar */}
-      <div className="biz-sidebar hidden md:block" style={{position:"sticky",top:64,height:"calc(100vh - 64px)",overflowY:"auto"}}>
-        <div style={{padding:"20px 12px"}}>
-          <div style={{background:"linear-gradient(135deg,#EDE9FE,#DDD6FE)",borderRadius:12,padding:"12px 14px",marginBottom:20}}>
-            <div style={{fontSize:11,color:"#7C3AED",fontWeight:700,marginBottom:2}}>The Consulting Crew</div>
-            <div style={{fontSize:13,fontWeight:700,color:"#0F0A1E"}}>Pro Plan</div>
-            <div style={{fontSize:11,color:"#6B7280",marginTop:2}}>12,840 msgs this month</div>
-          </div>
-          {sideItems.map(item=>(
-            <div key={item.id} onClick={()=>setActiveSidebar(item.id)}
-              className={`sidebar-item ${activeSidebar===item.id?"active":""}`}
-              style={{color: activeSidebar===item.id?"#7C3AED":"#6B7280", marginBottom:2}}>
-              <Icon name={item.icon} size={15}/>
-              <span style={{fontSize:13,fontWeight:500}}>{item.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Main */}
-      <div className="dashboard-main" style={{marginLeft:220,flex:1,padding:28,minWidth:0,background:"#F8F5FF"}}>
-        {/* Header */}
-        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:24,flexWrap:"wrap",gap:12}}>
-          <div>
-            <h1 style={{fontWeight:800,fontSize:21,color:"#0F0A1E"}}>Good Morning, Team TCC</h1>
-            <p className="hindi" style={{color:"#6B7280",fontSize:13,marginTop:2}}>आज का summary — April 17, 2026</p>
-          </div>
-          <div style={{display:"flex",gap:8}}>
-            <div style={{background:"white",border:"1px solid #EDE9FE",borderRadius:8,padding:"8px 14px",fontSize:12,color:"#374151",display:"flex",alignItems:"center",gap:6}}>
-              <div style={{width:8,height:8,borderRadius:"50%",background:"#22C55E"}}/>
-              Vaani Active
-            </div>
-            <div style={{background:"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",borderRadius:8,padding:"8px 14px",fontSize:12,fontWeight:600,cursor:"pointer"}}>
-              <Icon name="gear" size={13}/> Settings
-            </div>
-          </div>
-        </div>
-
-        {/* Today's Stats */}
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:16,marginBottom:24}}>
-          {[
-            {icon:"msg",label:"Conversations",val:47,sub:"Today",color:"#7C3AED",light:"#EDE9FE"},
-            {icon:"leads",label:"New Leads",val:12,sub:"Today",color:"#F59E0B",light:"#FEF3C7"},
-            {icon:"clock",label:"Bookings",val:8,sub:"Confirmed",color:"#06B6D4",light:"#CFFAFE"},
-            {icon:"star",label:"Response Rate",val:"94%",sub:"Excellent",color:"#22C55E",light:"#DCFCE7"},
-          ].map((k,i)=>(
-            <div key={i} className="card-hover" style={{background:"white",borderRadius:14,padding:"18px 20px",border:"1px solid #EDE9FE"}}>
-              <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
-                <div>
-                  <div style={{fontSize:11,color:"#9CA3AF",fontWeight:600,letterSpacing:"0.05em",marginBottom:6}}>{k.label.toUpperCase()}</div>
-                  <div style={{fontSize:28,fontWeight:900,color:k.color}}>{k.val}</div>
-                  <div style={{fontSize:11,color:"#6B7280",marginTop:3}}>{k.sub}</div>
-                </div>
-                <div style={{width:40,height:40,borderRadius:10,background:k.light,display:"flex",alignItems:"center",justifyContent:"center"}}>
-                  <Icon name={k.icon} size={18}/>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Leads Table + Mini Chart row */}
-        <div style={{display:"grid",gridTemplateColumns:"2fr 1fr",gap:20,marginBottom:24}}>
-          {/* Leads */}
-          <div style={{background:"white",borderRadius:16,border:"1px solid #EDE9FE",overflow:"hidden"}}>
-            <div style={{padding:"14px 20px",borderBottom:"1px solid #EDE9FE",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-              <h3 style={{fontWeight:700,color:"#0F0A1E",fontSize:15}}>🎯 Today's Leads</h3>
-              <button style={{background:"#EDE9FE",color:"#7C3AED",borderRadius:8,padding:"5px 14px",fontSize:12,fontWeight:700,cursor:"pointer",border:"none"}}>View All</button>
-            </div>
-            <div>
-              {leads.map((l,i)=>(
-                <div key={i} style={{padding:"14px 20px",borderBottom:"1px solid #F3F4F6",display:"flex",alignItems:"flex-start",gap:12}}>
-                  <div style={{width:36,height:36,borderRadius:"50%",background:"linear-gradient(135deg,#EDE9FE,#C4B5FD)",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,color:"#7C3AED",fontSize:13,flexShrink:0}}>
-                    {l.name[0]}
-                  </div>
-                  <div style={{flex:1,minWidth:0}}>
-                    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
-                      <span style={{fontWeight:700,color:"#0F0A1E",fontSize:13}}>{l.name}</span>
-                      {leadBadge(l.type)}
-                    </div>
-                    <div style={{fontSize:12,color:"#6B7280",marginTop:2}}>{l.phone} · {l.source}</div>
-                    <div className="hindi" style={{fontSize:12,color:"#374151",marginTop:4,fontStyle:"italic"}}>"{l.query}"</div>
-                  </div>
-                  <div style={{fontSize:11,color:"#9CA3AF",flexShrink:0}}>{l.time}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Today's Activity mini */}
-          <div style={{display:"flex",flexDirection:"column",gap:16}}>
-            <div style={{background:"white",borderRadius:16,border:"1px solid #EDE9FE",padding:20,flex:1}}>
-              <h3 style={{fontWeight:700,color:"#0F0A1E",fontSize:14,marginBottom:16}}>Messages by Hour</h3>
-              <div style={{display:"flex",alignItems:"flex-end",gap:4,height:80}}>
-                {[20,45,60,35,80,95,70,40,85,60,30,15].map((v,i)=>(
-                  <div key={i} style={{flex:1,height:`${(v/95)*100}%`,borderRadius:"3px 3px 0 0",background:v>80?"linear-gradient(180deg,#7C3AED,#5B21B6)":"linear-gradient(180deg,#C4B5FD,#DDD6FE)"}}/>
-                ))}
-              </div>
-              <div style={{display:"flex",justifyContent:"space-between",marginTop:6}}>
-                <span style={{fontSize:10,color:"#9CA3AF"}}>8 AM</span>
-                <span style={{fontSize:10,color:"#9CA3AF"}}>8 PM</span>
-              </div>
-            </div>
-            <div style={{background:"linear-gradient(135deg,#0F0A1E,#1E1535)",borderRadius:16,padding:20}}>
-              <div style={{fontSize:11,color:"rgba(255,255,255,0.5)",marginBottom:4}}>VAANI AI STATUS</div>
-              <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12}}>
-                <div style={{width:10,height:10,borderRadius:"50%",background:"#22C55E",boxShadow:"0 0 8px #22C55E"}}/>
-                <span style={{color:"white",fontSize:14,fontWeight:700}}>Online & Active</span>
-              </div>
-              <div style={{fontSize:12,color:"rgba(255,255,255,0.4)",lineHeight:1.7}}>
-                <div>Avg response: 1.2 sec</div>
-                <div>Accuracy: 97.8%</div>
-                <div>Uptime: 99.9%</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Recent Conversations */}
-        <div style={{background:"white",borderRadius:16,border:"1px solid #EDE9FE",overflow:"hidden"}}>
-          <div style={{padding:"14px 20px",borderBottom:"1px solid #EDE9FE"}}>
-            <h3 style={{fontWeight:700,color:"#0F0A1E",fontSize:15}}>💬 Recent Conversations</h3>
-          </div>
-          {[
-            {name:"Rahul Sharma",preview:"GST return filing ka process kya hai?",time:"10:24",unread:2},
-            {name:"Priya Joshi",preview:"2BHK flat available hai kya Vaishali Nagar mein?",time:"09:41",unread:0},
-            {name:"Mohan Lal",preview:"Marriage function ke liye booking karna chahta hoon",time:"08:55",unread:1},
-          ].map((c,i)=>(
-            <div key={i} className="tbl-row" style={{padding:"14px 20px",display:"flex",alignItems:"center",gap:12,cursor:"pointer"}}>
-              <div style={{width:40,height:40,borderRadius:"50%",background:"linear-gradient(135deg,#7C3AED,#5B21B6)",display:"flex",alignItems:"center",justifyContent:"center",color:"white",fontWeight:700,fontSize:14,flexShrink:0}}>
-                {c.name[0]}
-              </div>
-              <div style={{flex:1,minWidth:0}}>
-                <div style={{fontWeight:700,color:"#0F0A1E",fontSize:13}}>{c.name}</div>
-                <div className="hindi" style={{fontSize:12,color:"#6B7280",marginTop:2,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{c.preview}</div>
-              </div>
-              <div style={{textAlign:"right",flexShrink:0}}>
-                <div style={{fontSize:11,color:"#9CA3AF"}}>{c.time}</div>
-                {c.unread>0 && <div style={{background:"#7C3AED",color:"white",borderRadius:"50%",width:18,height:18,display:"flex",alignItems:"center",justifyContent:"center",fontSize:10,fontWeight:700,marginTop:4,marginLeft:"auto"}}>{c.unread}</div>}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <table className="tbl">
+      <thead>
+        <tr>
+          <th style={{minWidth:240}}>Capability</th>
+          <th style={{background:"var(--brand-soft)",color:"var(--brand)"}}>Vaani Pro</th>
+          <th>Intercom Fin</th>
+          <th>Zendesk AI</th>
+          <th>WATI</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r,i)=>(
+          <tr key={i}>
+            <td style={{fontWeight:600,color:"var(--text-2)"}}>{r[0]}</td>
+            <td style={{background:"#FAFBFF"}}>{r[1]}</td>
+            <td>{r[2]}</td>
+            <td>{r[3]}</td>
+            <td>{r[4]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 };
 
-// ─── CHAT WIDGET PAGE ─────────────────────────────────────────────────────────
-const ChatWidgetPage = () => {
-  const [widgetOpen, setWidgetOpen] = useState(true);
-  const [language, setLanguage] = useState("Hinglish");
-  const [ttsOn, setTtsOn] = useState(false);
-  const [showAdvanced, setShowAdvanced] = useState(false);
-  const [messages, setMessages] = useState([
-    { from:"bot", text:"Namaste. Main Vaani hoon, The Consulting Crew ki AI assistant. Aap kaisa help chahte hain — GST, ITR, compliance, ya digital marketing?", time:"" },
-  ]);
-  const [typing, setTyping] = useState(false);
-  const [input, setInput] = useState("");
-  const chatRef = useRef(null);
+// ─── TEMPLATE GALLERY ────────────────────────────────────────────────────────
+const TemplatesPage = ({ setPage }) => {
+  const [selected, setSelected] = useState("ca");
 
-  const sanitize = (t) => (window.VaaniSanitizer ? window.VaaniSanitizer.sanitize(t) : String(t||""));
-
-  const nowTime = () => new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
-
-  const speak = (text) => {
-    if (!ttsOn) return;
-    if (typeof window === 'undefined' || !window.speechSynthesis) return;
-    const clean = sanitize(text);
-    if (!clean) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(clean);
-      const langMap = { Hindi:"hi-IN", English:"en-IN", Hinglish:"hi-IN", Rajasthani:"hi-IN" };
-      u.lang = langMap[language] || "hi-IN";
-      u.rate = 1;
-      u.pitch = 1;
-      window.speechSynthesis.speak(u);
-    } catch(e) { /* noop */ }
+  const templates = {
+    ca: {
+      icon:"calc", color:"#4F46E5", bg:"#EEF2FF",
+      name:"CA / Tax Consultant",
+      tag:"GST, ITR, MSME compliance",
+      description:"For chartered accountants and tax firms in India. Pre-loaded with GST calendar, ITR FAQ, MSME scheme eligibility, and notice response intake.",
+      goLive:"~12 minutes",
+      conversations:["Namaste! Aap ka GST return file karna hai ya ITR?", "Mera turnover 80 lakh hai, regular scheme ya composition?", "GSTR-3B ki due date kya hai April mein?"],
+      faqs:[
+        ["GSTR-3B due date kya hai?","Monthly filers: agle month ki 20 tarikh. QRMP: 22/24 tarikh."],
+        ["GST registration ke liye kya documents chahiye?","PAN, Aadhaar, bank proof, address proof, photo, partnership/MoA"],
+        ["Composition scheme limit kya hai?","Goods ₹1.5 cr, services ₹50 lakh annual turnover"],
+        ["ITR filing ke last date?","31 July (non-audit), 31 Oct (audit case)"],
+      ],
+      leads:"Captures: PAN, business name, turnover bracket, urgency. Auto-tags hot lead if 'notice received' mentioned.",
+      stats:["38 FAQs pre-loaded","8 lead-capture flows","Auto-routes to senior CA if turnover > ₹5cr"],
+    },
+    clinic: {
+      icon:"clinic", color:"#10B981", bg:"#D1FAE5",
+      name:"Clinic / Doctor",
+      tag:"Appointments, follow-ups, pickups",
+      description:"For solo doctors, multi-specialty clinics, and dental practices. Books appointments without back-and-forth, sends reminders, handles prescription refill requests.",
+      goLive:"~10 minutes",
+      conversations:["Hello! Doctor sahab ke saath appointment book karna hai?", "Mujhe Tuesday ya Wednesday ka slot chahiye", "Dr. Gupta ka time evening 6-8 PM hai"],
+      faqs:[
+        ["Doctor ka time kya hai?","Mon-Sat: 10am-1pm & 6pm-9pm. Sunday closed."],
+        ["Consultation fee kitni hai?","First visit ₹500, follow-up ₹300, within 7 days free"],
+        ["Emergency mein kya karein?","24x7 emergency: +91-93521-15498. Senior duty doctor available."],
+        ["Prescription refill kaise milta hai?","WhatsApp pe purchase pic + patient name bhej dijiye"],
+      ],
+      leads:"Captures: name, phone, age, symptom keyword. Auto-flags urgent if 'chest pain', 'bleeding', 'high fever'.",
+      stats:["42 FAQs pre-loaded","Appointment booking flow","Symptom-based urgency routing"],
+    },
+    salon: {
+      icon:"salon", color:"#EC4899", bg:"#FCE7F3",
+      name:"Salon / Spa",
+      tag:"Bookings, package upsell",
+      description:"For salons, spas, and beauty studios. Books services by stylist preference, suggests packages, sends day-before reminder, captures missed-call leads.",
+      goLive:"~10 minutes",
+      conversations:["Hi! Aap kis service ke liye book karna chahti hain?", "Haircut + facial — Saturday 4 PM available hai?", "Diwali special package ₹1,999 mein 4 services"],
+      faqs:[
+        ["Haircut ka rate kya hai?","Ladies basic ₹400, premium stylist ₹800. Hair wash included."],
+        ["Saturday Sunday open hai?","Haan, 10am-9pm. Saturday peak time hai, advance booking better."],
+        ["Bridal package kya hai?","Pre-bridal ₹6,999 (3 sittings), full bridal ₹14,999 (D-day + 2 trial)"],
+        ["Home service available hai?","2km radius mein, ₹300 extra. Min order ₹1,500."],
+      ],
+      leads:"Captures: name, phone, service interest, stylist preference, time window. Upsells higher package on warm leads.",
+      stats:["30 FAQs pre-loaded","Stylist-based slot routing","Package recommender"],
+    },
+    hotel: {
+      icon:"hotel", color:"#F59E0B", bg:"#FEF3C7",
+      name:"Hotel / Resort",
+      tag:"Availability, check-in info",
+      description:"For boutique hotels, resorts, homestays. Shows real-time room availability (via API), shares check-in instructions, handles tariff queries, captures booking intent.",
+      goLive:"~14 minutes",
+      conversations:["Welcome! Aap kab ke liye room book karna chahte hain?", "Couple ke liye 2 nights — 15-17 April", "Deluxe ₹4,200 ya Suite ₹6,800 — breakfast included"],
+      faqs:[
+        ["Check-in kab tak ho jaata hai?","Check-in 2 PM, check-out 12 noon. Early check-in available."],
+        ["Tariff kya hai?","Deluxe ₹4,200, Suite ₹6,800, Family Room ₹5,500 — taxes extra"],
+        ["Pet allowed hai?","Small pets allowed in Garden Block, ₹500/night extra."],
+        ["Parking available hai?","Free covered parking, 25 cars capacity."],
+      ],
+      leads:"Captures: name, phone, dates, guest count, room preference. Auto-sends location pin and check-in instructions on confirmation.",
+      stats:["35 FAQs pre-loaded","Real-time availability hook","Auto check-in messaging"],
+    },
+    retail: {
+      icon:"retail", color:"#DC2626", bg:"#FEE2E2",
+      name:"Retail / Garment",
+      tag:"Catalog, size, order status",
+      description:"For garment dealers, sarees, ethnic wear stores. Shares catalogue images, handles size availability, tracks orders, captures buyer intent for follow-up.",
+      goLive:"~12 minutes",
+      conversations:["Namaste! Aap saree, suit, ya kurti kya dekh rahi hain?", "Pink shade mein L size — abhi stock hai?", "Order #4821 ka status — kal dispatch hua hai"],
+      faqs:[
+        ["Size chart kahaan milega?","WhatsApp pe size chart bhej rahi hu. Apni height + chest/waist batayein, exact size suggest karunga."],
+        ["Return policy kya hai?","7 din mein return with tag, unwashed. Refund 3-5 working days."],
+        ["COD available hai?","Haan ₹500+ orders pe. ₹50 COD fee. Prepaid pe free shipping."],
+        ["Wholesale rate kya hai?","MOQ 25 pieces, contact karein +91-93521-15498 for catalogue + price list."],
+      ],
+      leads:"Captures: name, phone, product interest, size, budget. Auto-segments wholesale vs retail. Hot lead if 'order today' mentioned.",
+      stats:["48 FAQs pre-loaded","Image catalog flow","Order-status lookup"],
+    },
   };
 
-  const quickReplies = [
-    "GSTR-3B due date?",
-    "Pricing plans",
-    "Digital marketing",
-    "Book consultation",
-  ];
-
-  const fallbackReplies = {
-    "GSTR-3B due date?": "GSTR-3B ki due date monthly filers ke liye agle month ki 20 tarikh hai. QRMP filers 22 ya 24 tarikh par file karte hain, state group ke hisaab se.",
-    "Pricing plans": "TCC ke paanch plans hain: Foundation Lite Rs 29,999 per year, Foundation Shield Rs 54,999, Compliance Control Rs 1,14,999, Financial Armour Rs 2,19,999, Governance Suite Rs 2,99,999. Kaunsa scope suit karta hai aapko?",
-    "Digital marketing": "Hum Google Business Profile, Google Ads, Social Media, SEO, website development aur launch campaigns handle karte hain. Pricing project-wise customised hoti hai. Aap kaunsa goal target kar rahe hain?",
-    "Book consultation": "Consultation ke liye aapka naam, phone number, business name aur city batayein. Hum WhatsApp par +91 93521 15498 se confirm kar denge.",
-  };
-
-  const sendMessage = async (text) => {
-    const raw = (text || "").toString().trim();
-    if (!raw) return;
-    const userMsg = { from:"user", text: raw, time: nowTime() };
-    const history = [...messages, userMsg];
-    setMessages(history);
-    setInput("");
-    setTyping(true);
-
-    let replyText = "";
-    try {
-      const apiMessages = history.map(m => ({ role: m.from === "user" ? "user" : "assistant", content: m.text }));
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: apiMessages, language, message: raw })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        replyText = data.text || data.content?.[0]?.text || "";
-      }
-    } catch(e) { replyText = ""; }
-
-    if (!replyText) replyText = fallbackReplies[raw] || "Main aapki query samajh gayi. Humari team aapko WhatsApp +91 93521 15498 par detail mein guide kar degi. Kya aap apna naam aur business name share karein?";
-
-    const clean = sanitize(replyText);
-    setTyping(false);
-    setMessages(prev => [...prev, { from:"bot", text: clean, time: nowTime() }]);
-    speak(clean);
-  };
-
-  useEffect(() => {
-    if (chatRef.current) chatRef.current.scrollTop = chatRef.current.scrollHeight;
-  }, [messages, typing]);
+  const t = templates[selected];
 
   return (
-    <div style={{minHeight:"calc(100vh - 64px)",background:"linear-gradient(135deg,#F8F5FF,#EDE9FE)",padding:"32px 16px"}}>
-      <div style={{maxWidth:800,margin:"0 auto"}}>
-        <div style={{textAlign:"center",marginBottom:40}}>
-          <div style={{fontSize:13,color:"#7C3AED",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>LIVE CHAT WIDGET</div>
-          <h1 className="display" style={{fontSize:"clamp(1.8rem,4vw,2.5rem)",fontWeight:900,color:"#0F0A1E",marginBottom:12}}>
-            वाणी Chat Widget
+    <div>
+      <section className="hero-bg hero-grid" style={{padding:"56px 16px 32px"}}>
+        <div className="max-w-5xl mx-auto" style={{textAlign:"center"}}>
+          <span className="chip-dark" style={{marginBottom:14}}>📦 5 verticals · Live in 10-15 minutes</span>
+          <h1 className="display hero-h1" style={{fontSize:"clamp(2rem,4vw,3rem)",fontWeight:800,marginBottom:14,lineHeight:1.1}}>
+            Pre-built for the businesses we know best.
           </h1>
-          <p className="hindi" style={{color:"#6B7280",fontSize:15}}>The Consulting Crew ka embedded AI assistant</p>
-
-          {/* Controls */}
-          <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,flexWrap:"wrap",marginTop:18}}>
-            <label style={{fontSize:12,color:"#6B7280",fontWeight:600}}>Language</label>
-            <select value={language} onChange={e=>setLanguage(e.target.value)} style={{border:"1.5px solid #EDE9FE",borderRadius:8,padding:"6px 12px",fontSize:13,background:"white",color:"#0F0A1E",fontWeight:600}}>
-              <option value="Hinglish">Hinglish</option>
-              <option value="Hindi">Hindi</option>
-              <option value="English">English</option>
-              {showAdvanced && <option value="Rajasthani">Rajasthani (Advanced)</option>}
-            </select>
-            <label style={{fontSize:12,color:"#6B7280",fontWeight:600,display:"flex",alignItems:"center",gap:6,cursor:"pointer"}}>
-              <input type="checkbox" checked={ttsOn} onChange={e=>setTtsOn(e.target.checked)}/>
-              Voice (TTS)
-            </label>
-            <label style={{fontSize:12,color:"#6B7280",fontWeight:600,display:"flex",alignItems:"center",gap:6,cursor:"pointer"}}>
-              <input type="checkbox" checked={showAdvanced} onChange={e=>setShowAdvanced(e.target.checked)}/>
-              Advanced
-            </label>
-          </div>
-          <div style={{display:"flex",justifyContent:"center",alignItems:"center",gap:12,flexWrap:"wrap",marginTop:10,fontSize:11,color:"#6B7280"}}>
-            <span style={{display:"inline-flex",alignItems:"center",gap:4,color:"#16A34A",fontWeight:600}}>🔒 End-to-end TLS</span>
-            <span>·</span>
-            <a href="/privacy.html" style={{color:"#7C3AED",textDecoration:"none",fontWeight:600}}>Privacy</a>
-            <span>·</span>
-            <a href="/terms.html" style={{color:"#7C3AED",textDecoration:"none",fontWeight:600}}>Terms</a>
-          </div>
-        </div>
-
-        {/* Website mockup */}
-        <div style={{background:"white",borderRadius:20,boxShadow:"0 24px 80px rgba(0,0,0,0.12)",overflow:"hidden",border:"1px solid #EDE9FE"}}>
-          {/* Browser bar */}
-          <div style={{background:"#F3F4F6",padding:"10px 16px",display:"flex",alignItems:"center",gap:8,borderBottom:"1px solid #E5E7EB"}}>
-            <div style={{display:"flex",gap:5}}>
-              {["#EF4444","#F59E0B","#22C55E"].map(c=><div key={c} style={{width:10,height:10,borderRadius:"50%",background:c}}/>)}
-            </div>
-            <div style={{flex:1,background:"white",borderRadius:6,padding:"4px 12px",fontSize:11,color:"#9CA3AF",border:"1px solid #E5E7EB"}}>
-              www.consultingcrew.in
-            </div>
-          </div>
-
-          {/* Website content simulation */}
-          <div style={{padding:"32px 40px",minHeight:400,position:"relative",background:"linear-gradient(180deg,#fff 0%,#FAFAFE 100%)"}}>
-            <div style={{marginBottom:16}}>
-              <div style={{width:120,height:8,background:"#7C3AED",borderRadius:4,marginBottom:8}}/>
-              <div style={{width:220,height:5,background:"#E5E7EB",borderRadius:4,marginBottom:4}}/>
-              <div style={{width:180,height:5,background:"#E5E7EB",borderRadius:4}}/>
-            </div>
-            <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:12,marginBottom:20}}>
-              {["GST Filing","ITR Filing","MSME Registration"].map(item=>(
-                <div key={item} style={{background:"#F8F5FF",border:"1px solid #EDE9FE",borderRadius:10,padding:"12px 14px"}}>
-                  <div style={{width:40,height:40,borderRadius:8,background:"linear-gradient(135deg,#EDE9FE,#DDD6FE)",marginBottom:8,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,color:"#7C3AED",fontWeight:700}}>TCC</div>
-                  <div style={{fontWeight:700,fontSize:12,color:"#0F0A1E",marginBottom:2}}>{item}</div>
-                  <div style={{fontSize:11,color:"#9CA3AF"}}>Expert services</div>
-                </div>
-              ))}
-            </div>
-            <div style={{background:"linear-gradient(135deg,#0F0A1E,#3B1A72)",borderRadius:12,padding:16,color:"white",marginBottom:16}}>
-              <div style={{fontWeight:700,marginBottom:4,fontSize:14}}>Jaipur ka Trusted Compliance Partner</div>
-              <div style={{fontSize:12,color:"rgba(255,255,255,0.6)"}}>1,100+ Clients | CA/CS/CMA Certified | Pan-India Network</div>
-            </div>
-
-            {/* Widget */}
-            {widgetOpen && (
-              <div className="widget-panel">
-                {/* Widget Header */}
-                <div className="widget-header">
-                  <div className="widget-avatar" style={{position:"relative"}}>
-                    <span style={{fontSize:14,fontWeight:700,color:"white"}}>वा</span>
-                    <div className="online-dot" style={{position:"absolute",bottom:1,right:1}}/>
-                  </div>
-                  <div style={{flex:1}}>
-                    <div style={{fontWeight:700,fontSize:14}}>Vaani — The Consulting Crew</div>
-                    <div style={{fontSize:11,opacity:0.7,display:"flex",alignItems:"center",gap:4}}>
-                      <div style={{width:6,height:6,borderRadius:"50%",background:"#22C55E"}}/>
-                      Online
-                    </div>
-                  </div>
-                  <div style={{display:"flex",gap:4}}>
-                    <button onClick={()=>window.open("tel:+919352115498")} style={{background:"rgba(255,255,255,0.15)",border:"none",color:"white",width:28,height:28,borderRadius:"50%",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13}} title="Call"><Icon name="phone" size={14}/></button>
-                    <button onClick={()=>window.open("https://wa.me/919352115498")} style={{background:"rgba(37,211,102,0.25)",border:"none",color:"white",width:28,height:28,borderRadius:"50%",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontSize:13}} title="WhatsApp"><Icon name="msg" size={14}/></button>
-                    <button onClick={()=>setWidgetOpen(false)} style={{background:"rgba(255,255,255,0.15)",border:"none",color:"white",width:28,height:28,borderRadius:"50%",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",fontSize:12}} title="Close"><Icon name="close" size={12}/></button>
-                  </div>
-                </div>
-
-                {/* Chat body */}
-                <div ref={chatRef} style={{height:260,overflowY:"auto",padding:"14px 14px 8px",display:"flex",flexDirection:"column",gap:10,background:"#F8F5FF"}}>
-                  {messages.map((m,i)=>(
-                    <div key={i} style={{display:"flex",flexDirection:"column",alignItems:m.from==="user"?"flex-end":"flex-start",gap:3}}>
-                      <div className={m.from==="bot"?"chat-bubble-bot":"chat-bubble-user"} style={{whiteSpace:"pre-line"}}>
-                        {m.from==="bot" ? sanitize(m.text) : m.text}
-                      </div>
-                      {m.time && <span style={{fontSize:9,color:"#9CA3AF",padding:"0 4px"}}>{m.time}</span>}
-                    </div>
-                  ))}
-                  {typing && (
-                    <div style={{display:"flex",alignItems:"flex-start",gap:4}}>
-                      <div className="chat-bubble-bot" style={{padding:"10px 14px"}}>
-                        <div style={{display:"flex",gap:5,alignItems:"center"}}>
-                          <div className="typing-dot"/>
-                          <div className="typing-dot"/>
-                          <div className="typing-dot"/>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Quick replies */}
-                <div style={{padding:"8px 12px",display:"flex",gap:6,flexWrap:"wrap",borderTop:"1px solid #F3F4F6",background:"white"}}>
-                  {quickReplies.map(q=>(
-                    <button key={q} className="quick-btn" onClick={()=>sendMessage(q)}>{q}</button>
-                  ))}
-                </div>
-
-                {/* Input */}
-                <div style={{padding:"8px 12px 12px",background:"white",display:"flex",gap:8}}>
-                  <input
-                    value={input}
-                    onChange={e=>setInput(e.target.value)}
-                    onKeyDown={e=>e.key==="Enter"&&sendMessage(input)}
-                    placeholder="Kuch bhi poochhein..."
-                    className="hindi"
-                    style={{flex:1,border:"1.5px solid #EDE9FE",borderRadius:10,padding:"8px 12px",fontSize:13,outline:"none",fontFamily:"inherit"}}
-                  />
-                  <button onClick={()=>sendMessage(input)} style={{background:"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",border:"none",borderRadius:10,width:38,height:38,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                    <Icon name="send" size={14}/>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Float button */}
-            <div className="float-btn" onClick={()=>setWidgetOpen(!widgetOpen)}>
-              {widgetOpen ? <span style={{color:"white",fontSize:18}}>×</span> : <span style={{fontSize:22,color:"white",fontWeight:700}}>वा</span>}
-            </div>
-          </div>
-        </div>
-
-        {/* Instructions */}
-        <div style={{marginTop:28,background:"white",borderRadius:16,padding:24,border:"1px solid #EDE9FE"}}>
-          <h3 style={{fontWeight:700,color:"#0F0A1E",marginBottom:12,fontSize:15}}>Widget kaise use karein</h3>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(200px,1fr))",gap:16}}>
-            {[
-              "Quick reply buttons click karein",
-              "Hindi, Hinglish, ya English mein type karein",
-              "Enter press karke send karein",
-              "Voice (TTS) enable karke sun sakte hain"
-            ].map((tip,i)=>(
-              <div key={i} style={{display:"flex",gap:8,alignItems:"flex-start"}}>
-                <div style={{width:22,height:22,borderRadius:"50%",background:"#EDE9FE",color:"#7C3AED",display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:700,flexShrink:0}}>{i+1}</div>
-                <span style={{fontSize:13,color:"#374151"}}>{tip}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// ─── CONTROL CENTER ───────────────────────────────────────────────────────────
-const ControlCenter = () => {
-  const tiles = [
-    { id:"digital-hub", title:"TCC Digital Hub", desc:"Client portal — compliance calendar, document vault, notices, reports.", url:"https://tcc-digital-hub.netlify.app/app-prototype/", color:"#7C3AED", accent:"#EDE9FE" },
-    { id:"customer-chat", title:"Customer Chat", desc:"Live Vaani chat agent used by end customers.", url:"https://vaani-ai-agent.netlify.app/", color:"#06B6D4", accent:"#CFFAFE" },
-    { id:"consulting-crew", title:"Consulting Crew", desc:"Main TCC website — services, plans, team.", url:"https://consultingcrew.in", color:"#F59E0B", accent:"#FEF3C7" },
-    { id:"paise-ki-pathshala", title:"Paise Ki Pathshala", desc:"Financial literacy sister brand (EDUCATE — INVEST — GROW).", url:"https://rudraconsultantstax-design.github.io/paise-ki-pathshala/", color:"#22C55E", accent:"#DCFCE7" },
-    { id:"pricing", title:"Pricing", desc:"Live launch plans and pricing page.", url:"https://consultingcrew.in/pricing/", color:"#EF4444", accent:"#FEE2E2" },
-  ];
-  return (
-    <div style={{minHeight:"calc(100vh - 64px)",background:"linear-gradient(135deg,#F8F5FF,#EDE9FE)",padding:"48px 16px"}}>
-      <div style={{maxWidth:1100,margin:"0 auto"}}>
-        <div style={{textAlign:"center",marginBottom:40}}>
-          <div style={{fontSize:13,color:"#7C3AED",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>CONTROL CENTER</div>
-          <h1 className="display" style={{fontSize:"clamp(1.8rem,4vw,2.6rem)",fontWeight:900,color:"#0F0A1E",marginBottom:10}}>
-            The Consulting Crew — Operations Hub
-          </h1>
-          <p style={{color:"#6B7280",fontSize:15,maxWidth:640,margin:"0 auto"}}>
-            Central launchpad for all TCC surfaces. Every tile opens the live production destination in a new tab.
+          <p className="hero-sub" style={{fontSize:16,maxWidth:600,margin:"0 auto",lineHeight:1.6}}>
+            Each template ships with 30-50 FAQs, lead capture flows, and Indian-context language. Drop your business name, edit five lines, go live.
           </p>
         </div>
+      </section>
 
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:20}}>
-          {tiles.map(t=>(
-            <a key={t.id} href={t.url} target="_blank" rel="noopener noreferrer" className="card-hover" style={{background:"white",borderRadius:18,padding:24,border:"1px solid #EDE9FE",textDecoration:"none",color:"inherit",display:"block"}}>
-              <div style={{width:48,height:48,borderRadius:12,background:t.accent,display:"flex",alignItems:"center",justifyContent:"center",color:t.color,fontWeight:800,fontSize:18,marginBottom:14}}>{t.title.split(" ").map(w=>w[0]).join("").slice(0,2)}</div>
-              <div style={{fontWeight:800,fontSize:16,color:"#0F0A1E",marginBottom:6}}>{t.title}</div>
-              <div style={{fontSize:13,color:"#6B7280",lineHeight:1.55,marginBottom:14}}>{t.desc}</div>
-              <div style={{fontSize:12,color:t.color,fontWeight:700,wordBreak:"break-all"}}>{t.url} →</div>
-            </a>
+      <section className="section">
+        <div className="max-w-7xl mx-auto">
+          <div style={{display:"grid",gridTemplateColumns:"260px 1fr",gap:32}}>
+            {/* Side selector */}
+            <div>
+              <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.08em",marginBottom:12,textTransform:"uppercase"}}>Verticals</div>
+              {Object.entries(templates).map(([id,tpl])=>(
+                <button key={id} onClick={()=>setSelected(id)} style={{width:"100%",display:"flex",alignItems:"center",gap:12,padding:"12px 14px",borderRadius:10,marginBottom:6,background:selected===id?"var(--brand-soft)":"transparent",border:selected===id?"1px solid var(--brand)":"1px solid transparent",cursor:"pointer",textAlign:"left",transition:"all .15s"}}>
+                  <div className="tpl-icon" style={{width:36,height:36,background:tpl.bg,fontSize:18}}><Icon name={tpl.icon} size={18}/></div>
+                  <div>
+                    <div style={{fontWeight:700,fontSize:13.5,color:selected===id?"var(--brand)":"var(--text)"}}>{tpl.name}</div>
+                    <div style={{fontSize:11.5,color:"var(--text-3)"}}>{tpl.tag}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            {/* Detail */}
+            <div className="card" style={{padding:28}}>
+              <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:20,marginBottom:18,flexWrap:"wrap"}}>
+                <div style={{display:"flex",gap:14,alignItems:"center"}}>
+                  <div className="tpl-icon" style={{background:t.bg,color:t.color,width:56,height:56}}><Icon name={t.icon} size={28}/></div>
+                  <div>
+                    <h2 className="display" style={{fontSize:22,fontWeight:800,marginBottom:2}}>{t.name}</h2>
+                    <div style={{fontSize:13,color:"var(--text-3)"}}>{t.tag} · Go live in {t.goLive}</div>
+                  </div>
+                </div>
+                <button onClick={()=>setPage("/dashboard")} className="btn btn-primary">Use this template</button>
+              </div>
+
+              <p style={{fontSize:14.5,color:"var(--text-2)",lineHeight:1.65,marginBottom:24}}>{t.description}</p>
+
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:24,marginBottom:24}}>
+                {/* Chat preview */}
+                <div>
+                  <div style={{fontSize:11.5,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",marginBottom:8,textTransform:"uppercase"}}>WhatsApp preview</div>
+                  <div style={{background:"#E5DDD5",borderRadius:10,padding:12,minHeight:200,display:"flex",flexDirection:"column",gap:6}}>
+                    {t.conversations.map((m,i)=>(
+                      <div key={i} className={i%2===0?"bubble-bot":"bubble-wa"} style={{maxWidth:"82%",fontSize:12.5,padding:"7px 11px"}}>{m}</div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* FAQs */}
+                <div>
+                  <div style={{fontSize:11.5,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",marginBottom:8,textTransform:"uppercase"}}>Sample FAQs (preview)</div>
+                  <div style={{display:"flex",flexDirection:"column",gap:10}}>
+                    {t.faqs.map((f,i)=>(
+                      <div key={i} style={{background:"var(--paper-2)",borderRadius:8,padding:"10px 12px",border:"1px solid var(--line)"}}>
+                        <div style={{fontWeight:700,fontSize:12.5,color:"var(--text)",marginBottom:3}}>Q: {f[0]}</div>
+                        <div style={{fontSize:12.5,color:"var(--text-2)"}}>A: {f[1]}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div style={{background:"var(--brand-soft)",borderRadius:10,padding:"14px 16px",marginBottom:16}}>
+                <div style={{fontSize:11.5,fontWeight:700,color:"var(--brand)",letterSpacing:"0.05em",marginBottom:4,textTransform:"uppercase"}}>Lead capture logic</div>
+                <div style={{fontSize:13,color:"var(--text)",lineHeight:1.6}}>{t.leads}</div>
+              </div>
+
+              <div style={{display:"flex",gap:18,flexWrap:"wrap"}}>
+                {t.stats.map((s,i)=>(
+                  <span key={i} className="trust-pill"><Icon name="check" size={11} className="text-emerald-600"/> {s}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer/>
+    </div>
+  );
+};
+
+// ─── SECURITY PAGE ───────────────────────────────────────────────────────────
+const SecurityPage = () => (
+  <div>
+    <section className="hero-bg hero-grid" style={{padding:"56px 16px 40px"}}>
+      <div className="max-w-5xl mx-auto" style={{textAlign:"center"}}>
+        <span className="chip-dark" style={{marginBottom:14}}>🛡️ Trust & Security</span>
+        <h1 className="display hero-h1" style={{fontSize:"clamp(2rem,4vw,3rem)",fontWeight:800,marginBottom:14,lineHeight:1.1}}>
+          Your customers' data deserves serious care.
+        </h1>
+        <p className="hero-sub" style={{fontSize:16,maxWidth:640,margin:"0 auto",lineHeight:1.6}}>
+          DPDP Act 2023 aligned. TLS 1.3 in transit. AES-GCM at rest. AI guardrails configurable per business. No model training on your conversations.
+        </p>
+      </div>
+    </section>
+
+    <section className="section">
+      <div className="max-w-6xl mx-auto" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:18}}>
+        {[
+          { icon:"🇮🇳", title:"DPDP Act 2023 aligned", body:"Data processed under India's Digital Personal Data Protection Act. Owner-controlled consent, purpose limitation, data minimization." },
+          { icon:"🔒", title:"Encryption in transit & at rest", body:"All connections enforce TLS 1.3. Stored conversations encrypted with AES-GCM. Keys rotated automatically every 90 days." },
+          { icon:"🤖", title:"AI safety guardrails", body:"Confidence threshold per response. Auto-escalate price, legal, medical queries to human. Owner approval workflow for sensitive answers." },
+          { icon:"🚫", title:"No training on your data", body:"Your customer conversations never go into model training. We use enterprise LLM APIs with zero-retention settings enabled." },
+          { icon:"📤", title:"Data export & delete", body:"Owner can export all data as JSON/CSV any time. Delete request honored within 7 days. Full audit trail provided." },
+          { icon:"🇮🇳", title:"India data residency (rolling out)", body:"Primary processing currently in Asia-South region. India-resident processing for compliance-sensitive tiers in roadmap Q3 2026." },
+          { icon:"🛡️", title:"Role-based access", body:"Business owner, manager, agent roles. Granular permissions. Inactive sessions auto-logout after 30 minutes." },
+          { icon:"📞", title:"Grievance officer", body:"DPDP-required grievance officer reachable at +91 93521 15498 / grievance@vaani.ai. 30-day resolution commitment." },
+        ].map((c,i)=>(
+          <div key={i} className="card" style={{padding:22}}>
+            <div style={{fontSize:30,marginBottom:10}}>{c.icon}</div>
+            <h3 style={{fontWeight:700,fontSize:15,marginBottom:6}}>{c.title}</h3>
+            <p style={{fontSize:13.5,color:"var(--text-2)",lineHeight:1.6}}>{c.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section className="section" style={{background:"var(--paper-2)"}}>
+      <div className="max-w-5xl mx-auto">
+        <div style={{textAlign:"center",marginBottom:32}}>
+          <div className="eyebrow">Compliance roadmap</div>
+          <h2 className="display" style={{fontSize:"clamp(1.6rem,2.8vw,2rem)",fontWeight:800,marginTop:8}}>Where we are. Where we're going.</h2>
+        </div>
+        <div className="card" style={{padding:0,overflow:"hidden"}}>
+          <table className="tbl">
+            <thead>
+              <tr><th>Standard</th><th>Status</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              {[
+                ["DPDP Act 2023", "Aligned", "Privacy notice, grievance officer, consent, data export"],
+                ["TLS 1.3", "Live", "Enforced on all customer-facing endpoints"],
+                ["AES-GCM at-rest", "Live", "Conversation store, file uploads"],
+                ["SOC 2 Type II", "In progress · Q1 2027", "Audit prep begins after MRR > ₹1cr"],
+                ["ISO 27001", "Roadmap", "After SOC 2 baseline"],
+                ["India data residency", "In progress · Q3 2026", "For Growth+ tiers; Pro/Agency only initially"],
+              ].map((r,i)=>(
+                <tr key={i}>
+                  <td style={{fontWeight:600}}>{r[0]}</td>
+                  <td><span className={`badge ${r[1]==="Live"||r[1]==="Aligned"?"b-ok":"b-warn"}`}>{r[1]}</span></td>
+                  <td style={{color:"var(--text-2)"}}>{r[2]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section className="section">
+      <div className="max-w-4xl mx-auto" style={{textAlign:"center"}}>
+        <h3 className="display" style={{fontSize:20,fontWeight:800,marginBottom:8}}>Questions about how we handle data?</h3>
+        <p style={{color:"var(--text-2)",fontSize:14.5,marginBottom:20}}>Email security@vaani.ai or WhatsApp our DPDP grievance officer.</p>
+        <div style={{display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap"}}>
+          <a href="mailto:security@vaani.ai" className="btn btn-ghost">Email security team</a>
+          <a href="https://wa.me/919352115498" target="_blank" rel="noopener noreferrer" className="btn btn-wa"><Icon name="whats" size={15}/> Reach grievance officer</a>
+        </div>
+      </div>
+    </section>
+
+    <Footer/>
+  </div>
+);
+
+// ─── DASHBOARD SHELL ─────────────────────────────────────────────────────────
+const DashboardShell = () => {
+  const [module, setModule] = useState("inbox");
+
+  const navGroups = [
+    { sect:"WORK", items:[
+      {id:"inbox", icon:"inbox", label:"Inbox", badge:"3" },
+      {id:"leads", icon:"leads", label:"Leads CRM" },
+      {id:"broadcasts", icon:"broadcast", label:"Broadcasts" },
+    ]},
+    { sect:"INTELLIGENCE", items:[
+      {id:"knowledge", icon:"book", label:"Knowledge Base", badge:"5" },
+      {id:"analytics", icon:"chart", label:"Analytics" },
+    ]},
+    { sect:"ACCOUNT", items:[
+      {id:"settings", icon:"gear", label:"Settings" },
+    ]},
+  ];
+
+  return (
+    <div className="ds-shell">
+      <aside className="ds-side">
+        <div style={{padding:"6px 8px 14px",borderBottom:"1px solid var(--line)",marginBottom:12}}>
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:10}}>
+            <div style={{width:34,height:34,borderRadius:9,background:"linear-gradient(135deg,#4F46E5,#10B981)",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800}}>T</div>
+            <div style={{flex:1,minWidth:0}}>
+              <div style={{fontSize:13.5,fontWeight:700,color:"var(--text)",lineHeight:1.1,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>The Consulting Crew</div>
+              <div style={{fontSize:11,color:"var(--text-3)"}}>Growth plan · Jaipur</div>
+            </div>
+          </div>
+          <div style={{background:"var(--brand-soft)",borderRadius:8,padding:"8px 10px",fontSize:11.5}}>
+            <div style={{display:"flex",justifyContent:"space-between",color:"var(--text-2)",marginBottom:3}}>
+              <span>This month</span><span style={{fontWeight:700,color:"var(--brand)"}}>1,284 / 2,000</span>
+            </div>
+            <div style={{height:5,background:"#fff",borderRadius:3,overflow:"hidden"}}>
+              <div style={{height:"100%",width:"64%",background:"var(--brand)",borderRadius:3}}/>
+            </div>
+          </div>
+        </div>
+        {navGroups.map((g,i)=>(
+          <div key={i} style={{marginBottom:8}}>
+            <div className="ds-nav-sect">{g.sect}</div>
+            {g.items.map(it=>(
+              <div key={it.id} onClick={()=>setModule(it.id)} className={`ds-nav-item ${module===it.id?"active":""}`}>
+                <Icon name={it.icon} size={16}/>
+                <span style={{flex:1}}>{it.label}</span>
+                {it.badge && <span className="badge b-new">{it.badge}</span>}
+              </div>
+            ))}
+          </div>
+        ))}
+        <div style={{position:"absolute",bottom:0,left:0,right:0,padding:"14px",borderTop:"1px solid var(--line)",background:"#fff"}}>
+          <div style={{display:"flex",alignItems:"center",gap:8,fontSize:11.5,color:"var(--text-3)"}}>
+            <span style={{width:7,height:7,borderRadius:"50%",background:"#10B981",boxShadow:"0 0 0 4px rgba(16,185,129,0.18)"}}/>
+            Bot active · 47 chats today
+          </div>
+        </div>
+      </aside>
+
+      <main className="ds-main">
+        {module==="inbox" && <ModuleInbox/>}
+        {module==="leads" && <ModuleLeads/>}
+        {module==="broadcasts" && <ModuleBroadcasts/>}
+        {module==="knowledge" && <ModuleKnowledge/>}
+        {module==="analytics" && <ModuleAnalytics/>}
+        {module==="settings" && <ModuleSettings/>}
+      </main>
+    </div>
+  );
+};
+
+// ─── MODULE: INBOX ───────────────────────────────────────────────────────────
+const ModuleInbox = () => {
+  const threads = [
+    { id:1, name:"Rahul Sharma", phone:"+91-9876543210", last:"GST return ka process kya hai?", time:"10:24", unread:2, channel:"WhatsApp", active:true, hot:true },
+    { id:2, name:"Priya Joshi", phone:"+91-8765432109", last:"2BHK Vaishali Nagar available?", time:"09:41", unread:0, channel:"WhatsApp", hot:false },
+    { id:3, name:"Mohan Lal", phone:"+91-7654321098", last:"Marriage function booking", time:"08:55", unread:1, channel:"Website" },
+    { id:4, name:"Sunita Verma", phone:"+91-6543210987", last:"ITR filing — last date?", time:"08:12", unread:0, channel:"WhatsApp", hot:true },
+    { id:5, name:"Arjun Singh", phone:"+91-5432109876", last:"Company registration karna hai", time:"Yest", unread:0, channel:"WhatsApp" },
+    { id:6, name:"Meena Devi", phone:"+91-4321098765", last:"Wholesale rate kya hai?", time:"Yest", unread:0, channel:"WhatsApp" },
+  ];
+  const active = threads[0];
+  const conversation = [
+    { from:"user", text:"Namaste! Mujhe GST return file karna hai. April mein last date kya hai?", time:"10:24" },
+    { from:"bot", text:"Namaste Rahul ji! GSTR-3B monthly filers ke liye 20 April hai. Aapka turnover kya hai — composition scheme mein ho ya regular?", time:"10:24", confidence:0.94 },
+    { from:"user", text:"Regular scheme. Around 80 lakh annual.", time:"10:25" },
+    { from:"bot", text:"Theek hai. 80 lakh pe regular GST applicable. April 20 tak GSTR-3B + GSTR-1 file karna hai. Documents tayyar hain ya senior CA se schedule karu?", time:"10:25", confidence:0.91 },
+    { from:"user", text:"Senior CA se baat karwa do please", time:"10:26" },
+  ];
+
+  return (
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18,flexWrap:"wrap",gap:10}}>
+        <div>
+          <h1 className="display" style={{fontSize:22,fontWeight:800}}>Inbox</h1>
+          <p style={{fontSize:13,color:"var(--text-3)"}}>All conversations across WhatsApp, Website, Instagram</p>
+        </div>
+        <div style={{display:"flex",gap:8}}>
+          <select className="btn-ghost" style={{padding:"7px 12px",borderRadius:8,fontSize:13}}>
+            <option>All channels</option><option>WhatsApp</option><option>Website</option>
+          </select>
+          <button className="btn btn-primary btn-sm"><Icon name="plus" size={13}/> New broadcast</button>
+        </div>
+      </div>
+
+      <div className="inbox-shell">
+        {/* Thread list */}
+        <div className="inbox-list">
+          <div style={{padding:"10px 12px",borderBottom:"1px solid var(--line)"}}>
+            <input placeholder="🔍 Search conversations..." style={{width:"100%",border:"1px solid var(--line)",borderRadius:8,padding:"7px 10px",fontSize:13,outline:"none"}}/>
+          </div>
+          {threads.map(t=>(
+            <div key={t.id} className={`inbox-thread ${t.active?"active":""}`}>
+              <div style={{display:"flex",alignItems:"flex-start",gap:10}}>
+                <div style={{width:36,height:36,borderRadius:"50%",background:"linear-gradient(135deg,#4F46E5,#6366F1)",color:"#fff",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700,fontSize:13,flexShrink:0,position:"relative"}}>
+                  {t.name[0]}
+                  {t.channel==="WhatsApp" && <span style={{position:"absolute",bottom:-2,right:-3,width:14,height:14,borderRadius:"50%",background:"#10B981",border:"2px solid #fff",fontSize:8,display:"flex",alignItems:"center",justifyContent:"center"}}>W</span>}
+                </div>
+                <div style={{flex:1,minWidth:0}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                    <span style={{fontWeight:700,fontSize:13.5,color:"var(--text)"}}>{t.name}</span>
+                    <span style={{fontSize:11,color:"var(--text-3)"}}>{t.time}</span>
+                  </div>
+                  <div style={{fontSize:12.5,color:"var(--text-2)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",marginTop:2}}>{t.last}</div>
+                  <div style={{display:"flex",gap:6,marginTop:6,alignItems:"center"}}>
+                    {t.hot && <span className="badge b-hot">🔥 Hot</span>}
+                    {t.unread > 0 && <span className="badge b-new">{t.unread} new</span>}
+                  </div>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
 
-        <div style={{marginTop:40,background:"white",borderRadius:16,padding:24,border:"1px solid #EDE9FE"}}>
-          <h3 style={{fontWeight:800,color:"#0F0A1E",marginBottom:12,fontSize:15}}>Business identity</h3>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:14,fontSize:13,color:"#374151"}}>
-            <div><div style={{color:"#9CA3AF",fontSize:11,fontWeight:700,letterSpacing:"0.05em",marginBottom:2}}>LEGAL NAME</div>Paise Ki Pathshala Pvt Ltd</div>
-            <div><div style={{color:"#9CA3AF",fontSize:11,fontWeight:700,letterSpacing:"0.05em",marginBottom:2}}>CIN</div>U69200RJ2026PTC111856</div>
-            <div><div style={{color:"#9CA3AF",fontSize:11,fontWeight:700,letterSpacing:"0.05em",marginBottom:2}}>PAN</div>ABJCP7313N</div>
-            <div><div style={{color:"#9CA3AF",fontSize:11,fontWeight:700,letterSpacing:"0.05em",marginBottom:2}}>GSTIN</div>08ABJCP7313N1ZD</div>
-            <div><div style={{color:"#9CA3AF",fontSize:11,fontWeight:700,letterSpacing:"0.05em",marginBottom:2}}>OFFICE</div>C-71, Hastinapur, Vaishali Nagar, Jaipur 302021</div>
-            <div><div style={{color:"#9CA3AF",fontSize:11,fontWeight:700,letterSpacing:"0.05em",marginBottom:2}}>EMAIL</div>info@consultingcrew.in</div>
-            <div><div style={{color:"#9CA3AF",fontSize:11,fontWeight:700,letterSpacing:"0.05em",marginBottom:2}}>PHONE</div>+91 93521 15498</div>
+        {/* Main conversation */}
+        <div className="inbox-main">
+          <div style={{padding:"12px 16px",borderBottom:"1px solid var(--line)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+            <div>
+              <div style={{fontWeight:700,fontSize:14.5}}>{active.name}</div>
+              <div style={{fontSize:11.5,color:"var(--text-3)"}}>{active.phone} · WhatsApp · Last seen 2 min ago</div>
+            </div>
+            <div style={{display:"flex",gap:6}}>
+              <button className="btn btn-ghost btn-sm"><Icon name="phone" size={13}/> Call</button>
+              <button className="btn btn-wa btn-sm"><Icon name="whats" size={13}/> Take over</button>
+            </div>
           </div>
+          <div style={{flex:1,padding:18,background:"var(--paper-2)",overflowY:"auto",display:"flex",flexDirection:"column",gap:10,maxHeight:420}}>
+            {conversation.map((m,i)=>(
+              <div key={i} style={{display:"flex",flexDirection:"column",alignItems:m.from==="user"?"flex-start":"flex-end",gap:3}}>
+                <div className={m.from==="user"?"bubble-bot":"bubble-user"}>{m.text}</div>
+                <div style={{fontSize:10.5,color:"var(--text-3)",padding:"0 6px",display:"flex",gap:6,alignItems:"center"}}>
+                  <span>{m.time}</span>
+                  {m.confidence && <span className="mono">· conf {m.confidence}</span>}
+                </div>
+              </div>
+            ))}
+            <div style={{padding:"10px 14px",background:"#FEF3C7",border:"1px solid #FDE68A",borderRadius:10,fontSize:12.5,color:"#92400E",display:"flex",alignItems:"center",gap:8,marginTop:8}}>
+              <span>⚠️</span> Handoff triggered: user requested human. Owner notified on WhatsApp at 10:26.
+            </div>
+          </div>
+          <div style={{padding:"10px 14px",borderTop:"1px solid var(--line)",display:"flex",gap:8}}>
+            <input placeholder="Type a reply or use /template..." style={{flex:1,border:"1px solid var(--line)",borderRadius:8,padding:"9px 12px",fontSize:13.5,outline:"none"}}/>
+            <button className="btn btn-primary btn-sm">Send <Icon name="send" size={12}/></button>
+          </div>
+        </div>
+
+        {/* Context panel */}
+        <aside className="inbox-context">
+          <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",marginBottom:10,textTransform:"uppercase"}}>Contact</div>
+          <div style={{display:"flex",flexDirection:"column",gap:8,fontSize:13,marginBottom:18}}>
+            <div><span style={{color:"var(--text-3)"}}>Phone: </span>{active.phone}</div>
+            <div><span style={{color:"var(--text-3)"}}>City: </span>Jaipur</div>
+            <div><span style={{color:"var(--text-3)"}}>Channel: </span>WhatsApp</div>
+            <div><span style={{color:"var(--text-3)"}}>First seen: </span>2 days ago</div>
+          </div>
+
+          <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",marginBottom:10,textTransform:"uppercase"}}>Auto-extracted</div>
+          <div style={{display:"flex",flexWrap:"wrap",gap:6,marginBottom:18}}>
+            <span className="badge b-hot">🔥 Hot lead</span>
+            <span className="badge b-mute">GST Service</span>
+            <span className="badge b-mute">₹80L turnover</span>
+            <span className="badge b-mute">Regular scheme</span>
+          </div>
+
+          <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",marginBottom:10,textTransform:"uppercase"}}>Pipeline stage</div>
+          <select style={{width:"100%",border:"1px solid var(--line)",borderRadius:8,padding:"7px 10px",fontSize:13,marginBottom:18}}>
+            <option>Qualified — Ready for call</option><option>New</option><option>Contacted</option><option>Won</option>
+          </select>
+
+          <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",marginBottom:10,textTransform:"uppercase"}}>Suggested action</div>
+          <button className="btn btn-primary btn-sm" style={{width:"100%",marginBottom:8}}>Schedule senior CA call</button>
+          <button className="btn btn-ghost btn-sm" style={{width:"100%"}}>Send pricing PDF</button>
+        </aside>
+      </div>
+    </div>
+  );
+};
+
+// ─── MODULE: LEADS CRM ───────────────────────────────────────────────────────
+const ModuleLeads = () => {
+  const stages = [
+    { id:"new", name:"New", count:18, color:"#6B7280", soft:"#F3F4F6" },
+    { id:"qualified", name:"Qualified", count:12, color:"#4F46E5", soft:"#EEF2FF" },
+    { id:"contacted", name:"Contacted", count:9, color:"#F59E0B", soft:"#FEF3C7" },
+    { id:"won", name:"Won", count:6, color:"#10B981", soft:"#D1FAE5" },
+  ];
+  const leads = {
+    new: [
+      { name:"Anil Mehta", phone:"+91-9876···210", q:"GST registration", tag:"Auto-captured", time:"3 min ago", hot:true },
+      { name:"Rita Verma", phone:"+91-8765···019", q:"Salon booking, Sat", tag:"Auto-captured", time:"18 min ago" },
+      { name:"Vikram Rao", phone:"+91-7654···098", q:"Hotel — 2 nights", tag:"Auto-captured", time:"1 hr ago" },
+    ],
+    qualified: [
+      { name:"Rahul Sharma", phone:"+91-9876···210", q:"GST + ITR · ₹80L T/O", tag:"AI qualified", time:"10 min ago", hot:true },
+      { name:"Sunita Verma", phone:"+91-6543···987", q:"ITR filing · salaried", tag:"AI qualified", time:"45 min ago", hot:true },
+    ],
+    contacted: [
+      { name:"Mohan Lal", phone:"+91-7654···098", q:"Marriage hall booking", tag:"Owner called", time:"Yest" },
+      { name:"Arjun Singh", phone:"+91-5432···876", q:"Company reg · Pvt Ltd", tag:"WhatsApp sent", time:"Yest" },
+    ],
+    won: [
+      { name:"Meena Devi", phone:"+91-4321···765", q:"Wholesale bulk · 50 pcs", tag:"₹38,500", time:"2d", hot:false },
+    ],
+  };
+
+  return (
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18,flexWrap:"wrap",gap:10}}>
+        <div>
+          <h1 className="display" style={{fontSize:22,fontWeight:800}}>Leads CRM</h1>
+          <p style={{fontSize:13,color:"var(--text-3)"}}>Every conversation becomes a contact, automatically.</p>
+        </div>
+        <div style={{display:"flex",gap:8}}>
+          <button className="btn btn-ghost btn-sm"><Icon name="filter" size={13}/> Filter</button>
+          <button className="btn btn-ghost btn-sm">Export CSV</button>
+          <button className="btn btn-primary btn-sm"><Icon name="plus" size={13}/> Add manually</button>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12,marginBottom:18}}>
+        {[
+          ["Total leads this month","312","↑ 28% vs last","var(--brand)"],
+          ["Hot leads","47","Within 24 hrs","#DC2626"],
+          ["Conversion rate","19.2%","Auto-captured → Won","var(--accent-2)"],
+          ["Avg response time","2.1 min","Bot + Owner","#F59E0B"],
+        ].map(([l,n,s,c])=>(
+          <div key={l} className="card" style={{padding:14}}>
+            <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",textTransform:"uppercase"}}>{l}</div>
+            <div className="display" style={{fontSize:24,fontWeight:800,color:c,marginTop:4}}>{n}</div>
+            <div style={{fontSize:11.5,color:"var(--text-3)",marginTop:2}}>{s}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Pipeline Kanban */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:14}}>
+        {stages.map(s=>(
+          <div key={s.id} className="card" style={{padding:14,minHeight:380}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
+              <div style={{display:"flex",alignItems:"center",gap:8}}>
+                <span style={{width:8,height:8,borderRadius:"50%",background:s.color}}/>
+                <span style={{fontWeight:700,fontSize:13,color:"var(--text)"}}>{s.name}</span>
+                <span className="badge" style={{background:s.soft,color:s.color}}>{s.count}</span>
+              </div>
+              <button style={{background:"none",border:"none",cursor:"pointer",color:"var(--text-3)",fontSize:16}}>+</button>
+            </div>
+            <div style={{display:"flex",flexDirection:"column",gap:8}}>
+              {(leads[s.id]||[]).map((l,i)=>(
+                <div key={i} className="card" style={{padding:"10px 12px",cursor:"grab",borderColor:l.hot?"#FCA5A5":"var(--line)"}}>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:4}}>
+                    <span style={{fontWeight:700,fontSize:12.5,color:"var(--text)"}}>{l.name}</span>
+                    {l.hot && <span style={{fontSize:11}}>🔥</span>}
+                  </div>
+                  <div style={{fontSize:11.5,color:"var(--text-2)",marginBottom:4}}>{l.q}</div>
+                  <div style={{fontSize:10.5,color:"var(--text-3)"}}>{l.phone}</div>
+                  <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:6}}>
+                    <span style={{fontSize:10,color:"var(--text-3)"}}>{l.time}</span>
+                    <span className="badge b-mute" style={{fontSize:9.5}}>{l.tag}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{marginTop:18,padding:"14px 16px",background:"#EEF2FF",borderRadius:10,border:"1px solid #DDD6FE",display:"flex",gap:12,alignItems:"center"}}>
+        <span style={{fontSize:22}}>✨</span>
+        <div style={{flex:1}}>
+          <div style={{fontWeight:700,fontSize:13,color:"var(--brand)"}}>How auto-CRM works</div>
+          <div style={{fontSize:12.5,color:"var(--text-2)",marginTop:2}}>Every chat → contact extracted (name, phone, intent). AI tags Hot/Warm/Cold by keywords like "today", "urgent", "price". You only see what's worth your time.</div>
         </div>
       </div>
     </div>
   );
 };
 
-// ─── APP ROOT ─────────────────────────────────────────────────────────────────
+// ─── MODULE: BROADCASTS ──────────────────────────────────────────────────────
+const ModuleBroadcasts = () => {
+  const campaigns = [
+    { name:"Diwali GST Reminder", aud:"All GST clients", sent:412, delivered:408, read:301, replies:67, status:"Completed", date:"15 Apr" },
+    { name:"Salon Saturday Special", aud:"Booked last 60 days", sent:184, delivered:182, read:142, replies:38, status:"Completed", date:"12 Apr" },
+    { name:"ITR Last Date — June 30", aud:"Salaried · ITR tag", sent:0, delivered:0, read:0, replies:0, status:"Scheduled", date:"28 Jun" },
+    { name:"Hotel Off-Season Offer", aud:"Travel inquiries", sent:42, delivered:40, read:18, replies:4, status:"Sending", date:"Now" },
+  ];
+
+  return (
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18,flexWrap:"wrap",gap:10}}>
+        <div>
+          <h1 className="display" style={{fontSize:22,fontWeight:800}}>Broadcasts</h1>
+          <p style={{fontSize:13,color:"var(--text-3)"}}>WhatsApp campaigns. Transparent Meta cost. Audit-ready compliance.</p>
+        </div>
+        <button className="btn btn-primary btn-sm"><Icon name="plus" size={13}/> New broadcast</button>
+      </div>
+
+      {/* Cost transparency */}
+      <div className="card" style={{padding:18,marginBottom:18,background:"linear-gradient(135deg,#F0FDF4,#ECFDF5)",border:"1px solid #BBF7D0"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:10}}>
+          <div>
+            <div style={{fontSize:12,fontWeight:700,color:"var(--accent-2)",letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:4}}>This month's Meta usage</div>
+            <div className="display" style={{fontSize:24,fontWeight:800,color:"var(--text)"}}>₹2,847 <span style={{fontSize:14,color:"var(--text-3)",fontWeight:500}}>at Meta rate</span></div>
+            <div style={{fontSize:12,color:"var(--text-2)",marginTop:4}}>638 marketing msgs · 412 utility · 0 auth · <b style={{color:"var(--accent-2)"}}>0% Vaani markup</b></div>
+          </div>
+          <a href="#" style={{fontSize:12.5,color:"var(--accent-2)",fontWeight:700}}>View itemized bill →</a>
+        </div>
+      </div>
+
+      <div className="card" style={{overflow:"hidden"}}>
+        <table className="tbl">
+          <thead>
+            <tr>
+              <th>Campaign</th><th>Audience</th><th>Sent</th><th>Delivered</th><th>Read</th><th>Replies</th><th>Status</th><th>Date</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {campaigns.map((c,i)=>{
+              const readRate = c.sent ? Math.round((c.read/c.sent)*100) : 0;
+              return (
+                <tr key={i}>
+                  <td style={{fontWeight:700}}>{c.name}</td>
+                  <td style={{color:"var(--text-2)"}}>{c.aud}</td>
+                  <td>{c.sent || "—"}</td>
+                  <td>{c.delivered || "—"}</td>
+                  <td>{c.read ? `${c.read} (${readRate}%)` : "—"}</td>
+                  <td>{c.replies || "—"}</td>
+                  <td>
+                    <span className={`badge ${c.status==="Completed"?"b-ok":c.status==="Scheduled"?"b-mute":c.status==="Sending"?"b-new":"b-warn"}`}>{c.status}</span>
+                  </td>
+                  <td style={{color:"var(--text-3)"}}>{c.date}</td>
+                  <td><button className="btn btn-ghost btn-sm">View</button></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+
+      <div style={{marginTop:18,display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+        <div className="card" style={{padding:18}}>
+          <div style={{fontWeight:700,fontSize:14,marginBottom:10}}>Templates ready to send</div>
+          {[
+            ["festival_offer","Approved · Marketing"],
+            ["appointment_reminder","Approved · Utility"],
+            ["payment_reminder","Approved · Utility"],
+            ["welcome_otp","Pending review · Auth"],
+          ].map(([t,s])=>(
+            <div key={t} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0",borderBottom:"1px solid var(--line)",fontSize:13}}>
+              <span className="mono">{t}</span>
+              <span className={`badge ${s.includes('Approved')?'b-ok':'b-warn'}`}>{s}</span>
+            </div>
+          ))}
+        </div>
+        <div className="card" style={{padding:18}}>
+          <div style={{fontWeight:700,fontSize:14,marginBottom:10}}>Drip sequences (3 active)</div>
+          {[
+            ["GST Notice Follow-up","Day 0 · 3 · 7","Active"],
+            ["Salon Loyalty","Day 14 · 30 · 60","Active"],
+            ["Hotel Re-booking","Day 90 · 180","Active"],
+          ].map(([n,d,s])=>(
+            <div key={n} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 0",borderBottom:"1px solid var(--line)",fontSize:13}}>
+              <div>
+                <div style={{fontWeight:600}}>{n}</div>
+                <div style={{fontSize:11,color:"var(--text-3)"}}>{d}</div>
+              </div>
+              <span className="badge b-ok">{s}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ─── MODULE: KNOWLEDGE BASE + GAP ANALYTICS ──────────────────────────────────
+const ModuleKnowledge = () => {
+  const gaps = [
+    { q:"E-invoicing kab applicable hota hai?", asked:23, last:"3 hrs ago", confidence:0.42 },
+    { q:"Capital gains pe LTCG kya hai?", asked:18, last:"1 day ago", confidence:0.51 },
+    { q:"GST registration cancel kaise karein?", asked:14, last:"6 hrs ago", confidence:0.38 },
+    { q:"MSME Udyam certificate ka use?", asked:11, last:"4 hrs ago", confidence:0.55 },
+    { q:"TDS section 194Q kya hai?", asked:9, last:"Yesterday", confidence:0.44 },
+  ];
+  const sources = [
+    { name:"GST Master FAQ.pdf", type:"PDF", size:"428 KB", entries:67, updated:"3 days ago" },
+    { name:"consultingcrew.in/services", type:"URL scrape", size:"—", entries:42, updated:"7 days ago" },
+    { name:"ITR Common Questions.docx", type:"Doc", size:"180 KB", entries:38, updated:"12 days ago" },
+    { name:"Manual Q&A pairs", type:"Inline", size:"—", entries:54, updated:"Today" },
+  ];
+
+  return (
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18,flexWrap:"wrap",gap:10}}>
+        <div>
+          <h1 className="display" style={{fontSize:22,fontWeight:800}}>Knowledge Base</h1>
+          <p style={{fontSize:13,color:"var(--text-3)"}}>Train your bot. Watch what it doesn't know.</p>
+        </div>
+        <div style={{display:"flex",gap:8}}>
+          <button className="btn btn-ghost btn-sm"><Icon name="doc" size={13}/> Upload doc</button>
+          <button className="btn btn-ghost btn-sm">Add URL</button>
+          <button className="btn btn-primary btn-sm"><Icon name="plus" size={13}/> Add Q&amp;A</button>
+        </div>
+      </div>
+
+      {/* Health */}
+      <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12,marginBottom:18}}>
+        {[
+          ["Total Q&A","201","Across 4 sources","var(--brand)"],
+          ["Bot can answer","87.4%","Last 30 days","var(--accent-2)"],
+          ["Knowledge gaps","5","Open right now","#DC2626"],
+          ["Avg confidence","0.84","Healthy ≥ 0.80","#F59E0B"],
+        ].map(([l,n,s,c])=>(
+          <div key={l} className="card" style={{padding:14}}>
+            <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",textTransform:"uppercase"}}>{l}</div>
+            <div className="display" style={{fontSize:24,fontWeight:800,color:c,marginTop:4}}>{n}</div>
+            <div style={{fontSize:11.5,color:"var(--text-3)",marginTop:2}}>{s}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* KNOWLEDGE GAP ANALYTICS */}
+      <div className="card" style={{padding:0,overflow:"hidden",marginBottom:18}}>
+        <div style={{padding:"14px 18px",borderBottom:"1px solid var(--line)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div>
+            <div style={{fontWeight:700,fontSize:15,display:"flex",alignItems:"center",gap:8}}>
+              🔥 Top knowledge gaps <span className="badge b-hot">5 open</span>
+            </div>
+            <div style={{fontSize:12.5,color:"var(--text-3)",marginTop:2}}>Questions your bot answered with low confidence or escalated to human.</div>
+          </div>
+          <button className="btn btn-ghost btn-sm">Last 30 days ⌄</button>
+        </div>
+        <div style={{padding:"4px 18px 14px"}}>
+          <div className="gap-row" style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",textTransform:"uppercase",borderBottom:"1px solid var(--line)"}}>
+            <span>Question</span><span style={{textAlign:"right"}}>Asked</span><span>Confidence</span><span></span>
+          </div>
+          {gaps.map((g,i)=>(
+            <div key={i} className="gap-row">
+              <div>
+                <div style={{fontWeight:600,fontSize:13.5,color:"var(--text)"}}>{g.q}</div>
+                <div style={{fontSize:11,color:"var(--text-3)",marginTop:2}}>Last asked {g.last}</div>
+              </div>
+              <div style={{textAlign:"right",fontWeight:700,fontSize:14,color:"var(--text)"}}>{g.asked}×</div>
+              <div>
+                <div style={{height:6,background:"var(--paper-3)",borderRadius:3,overflow:"hidden"}}>
+                  <div style={{height:"100%",width:`${g.confidence*100}%`,background:g.confidence<0.5?"#EF4444":g.confidence<0.7?"#F59E0B":"#10B981",borderRadius:3}}/>
+                </div>
+                <div className="mono" style={{fontSize:10.5,color:"var(--text-3)",marginTop:3}}>{g.confidence.toFixed(2)}</div>
+              </div>
+              <div style={{textAlign:"right"}}>
+                <button className="btn btn-primary btn-sm" style={{fontSize:11.5,padding:"5px 11px"}}>Add to KB</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Sources */}
+      <div className="card" style={{overflow:"hidden"}}>
+        <div style={{padding:"14px 18px",borderBottom:"1px solid var(--line)"}}>
+          <div style={{fontWeight:700,fontSize:15}}>📚 Knowledge sources</div>
+          <div style={{fontSize:12.5,color:"var(--text-3)",marginTop:2}}>What your bot has been trained on.</div>
+        </div>
+        <table className="tbl">
+          <thead><tr><th>Source</th><th>Type</th><th>Size</th><th>Entries</th><th>Updated</th><th></th></tr></thead>
+          <tbody>
+            {sources.map((s,i)=>(
+              <tr key={i}>
+                <td style={{fontWeight:600}}>{s.name}</td>
+                <td><span className="badge b-mute">{s.type}</span></td>
+                <td style={{color:"var(--text-2)"}}>{s.size}</td>
+                <td>{s.entries}</td>
+                <td style={{color:"var(--text-3)"}}>{s.updated}</td>
+                <td><button className="btn btn-ghost btn-sm">Edit</button></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+// ─── MODULE: ANALYTICS ───────────────────────────────────────────────────────
+const ModuleAnalytics = () => {
+  const days = [12,28,45,30,68,82,55,40,78,52,35,22,40,58,72,48,62,80,52,38,45,68,84,90,72,55,42,38,62,78];
+  const max = Math.max(...days);
+  const topQs = [
+    ["GSTR-3B due date kya hai?", 84],
+    ["ITR filing process", 62],
+    ["GST registration documents", 51],
+    ["Composition scheme limit", 43],
+    ["TDS rate kya hai?", 38],
+  ];
+
+  return (
+    <div>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:18,flexWrap:"wrap",gap:10}}>
+        <div>
+          <h1 className="display" style={{fontSize:22,fontWeight:800}}>Analytics</h1>
+          <p style={{fontSize:13,color:"var(--text-3)"}}>What worked, what's failing, what to fix next.</p>
+        </div>
+        <select className="btn btn-ghost btn-sm">
+          <option>Last 30 days</option><option>Last 7 days</option><option>This month</option>
+        </select>
+      </div>
+
+      <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:12,marginBottom:18}}>
+        {[
+          ["Conversations","1,284","↑ 28% vs prev","var(--brand)"],
+          ["Leads captured","312","↑ 41% vs prev","var(--accent-2)"],
+          ["Auto-resolved","87.4%","Without human","#F59E0B"],
+          ["Avg first response","2.1 sec","Bot · 95th pct","var(--text)"],
+        ].map(([l,n,s,c])=>(
+          <div key={l} className="card" style={{padding:14}}>
+            <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",textTransform:"uppercase"}}>{l}</div>
+            <div className="display" style={{fontSize:26,fontWeight:800,color:c,marginTop:4}}>{n}</div>
+            <div style={{fontSize:11.5,color:"var(--text-3)",marginTop:2}}>{s}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{display:"grid",gridTemplateColumns:"2fr 1fr",gap:14,marginBottom:18}}>
+        <div className="card" style={{padding:20}}>
+          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+            <div>
+              <div style={{fontWeight:700,fontSize:15}}>Conversations per day</div>
+              <div style={{fontSize:11.5,color:"var(--text-3)"}}>Mar 18 – Apr 17, 2026</div>
+            </div>
+            <span className="badge b-ok">+28%</span>
+          </div>
+          <div style={{display:"flex",alignItems:"flex-end",gap:3,height:140}}>
+            {days.map((d,i)=>(
+              <div key={i} className="bar" style={{flex:1,height:`${(d/max)*100}%`,background:i===days.length-2?"var(--brand)":i%7===6?"#DDD6FE":"#C7D2FE"}}/>
+            ))}
+          </div>
+        </div>
+
+        <div className="card" style={{padding:20}}>
+          <div style={{fontWeight:700,fontSize:15,marginBottom:14}}>Channels split</div>
+          {[
+            ["WhatsApp",78,"#10B981"],
+            ["Website",18,"#4F46E5"],
+            ["Instagram",4,"#EC4899"],
+          ].map(([c,p,col])=>(
+            <div key={c} style={{marginBottom:14}}>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:12.5,marginBottom:4}}>
+                <span style={{fontWeight:600}}>{c}</span>
+                <span style={{color:"var(--text-3)"}}>{p}%</span>
+              </div>
+              <div style={{height:7,background:"var(--paper-3)",borderRadius:4,overflow:"hidden"}}>
+                <div style={{height:"100%",width:`${p}%`,background:col,borderRadius:4}}/>
+              </div>
+            </div>
+          ))}
+          <div style={{marginTop:16,padding:"10px 12px",background:"var(--brand-soft)",borderRadius:8,fontSize:12,color:"var(--brand)"}}>
+            💡 WhatsApp drives <b>4.3×</b> more conversions than website chat.
+          </div>
+        </div>
+      </div>
+
+      <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+        <div className="card" style={{padding:20}}>
+          <div style={{fontWeight:700,fontSize:15,marginBottom:14}}>Top customer questions</div>
+          {topQs.map(([q,n],i)=>(
+            <div key={q} style={{marginBottom:12}}>
+              <div style={{display:"flex",justifyContent:"space-between",fontSize:12.5,marginBottom:4}}>
+                <span style={{fontWeight:500}}>{q}</span>
+                <span style={{color:"var(--text-3)"}}>{n}</span>
+              </div>
+              <div style={{height:5,background:"var(--paper-3)",borderRadius:3,overflow:"hidden"}}>
+                <div style={{height:"100%",width:`${(n/topQs[0][1])*100}%`,background:"var(--brand)",borderRadius:3}}/>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="card" style={{padding:20}}>
+          <div style={{fontWeight:700,fontSize:15,marginBottom:14}}>Action items</div>
+          {[
+            ["🔥","5 knowledge gaps detected","Add Q&A to bring confidence above 0.80"],
+            ["⏰","8 leads pending follow-up","Older than 24 hrs without contact"],
+            ["📈","Broadcast slot open","Tuesday 6pm = best response window for your audience"],
+            ["✓","Bot answered correctly 87.4%","No action needed"],
+          ].map(([e,t,d],i)=>(
+            <div key={i} style={{display:"flex",gap:10,padding:"10px 0",borderBottom:i<3?"1px solid var(--line)":"none"}}>
+              <span style={{fontSize:18}}>{e}</span>
+              <div style={{flex:1}}>
+                <div style={{fontWeight:600,fontSize:13}}>{t}</div>
+                <div style={{fontSize:11.5,color:"var(--text-3)"}}>{d}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ─── MODULE: SETTINGS ────────────────────────────────────────────────────────
+const ModuleSettings = () => {
+  const [tab, setTab] = useState("business");
+  const tabs = [
+    {id:"business", label:"Business Profile"},
+    {id:"bot", label:"Bot Persona"},
+    {id:"channels", label:"Channels"},
+    {id:"team", label:"Team"},
+    {id:"safety", label:"AI Safety"},
+    {id:"billing", label:"Billing"},
+  ];
+
+  return (
+    <div>
+      <div style={{marginBottom:18}}>
+        <h1 className="display" style={{fontSize:22,fontWeight:800}}>Settings</h1>
+        <p style={{fontSize:13,color:"var(--text-3)"}}>Profile, persona, channels, safety, team, billing.</p>
+      </div>
+
+      <div className="card" style={{padding:0,overflow:"hidden"}}>
+        <div style={{display:"flex",borderBottom:"1px solid var(--line)",overflowX:"auto"}}>
+          {tabs.map(t=>(
+            <button key={t.id} onClick={()=>setTab(t.id)}
+              style={{padding:"12px 18px",background:"none",border:"none",fontSize:13,fontWeight:600,color:tab===t.id?"var(--brand)":"var(--text-2)",borderBottom:tab===t.id?"2px solid var(--brand)":"2px solid transparent",cursor:"pointer",whiteSpace:"nowrap"}}>{t.label}</button>
+          ))}
+        </div>
+
+        <div style={{padding:24}}>
+          {tab==="business" && (
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18,maxWidth:720}}>
+              <Field label="Business name" value="The Consulting Crew"/>
+              <Field label="Business category" value="CA / Tax Consultant"/>
+              <Field label="Owner email" value="info@consultingcrew.in"/>
+              <Field label="Owner phone" value="+91 93521 15498"/>
+              <Field label="City" value="Jaipur, Rajasthan"/>
+              <Field label="GSTIN" value="08ABJCP7313N1ZD"/>
+              <div style={{gridColumn:"1 / -1"}}><Field label="Business hours" value="Mon-Sat 10am–7pm, Sun closed"/></div>
+            </div>
+          )}
+          {tab==="bot" && (
+            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:18,maxWidth:720}}>
+              <Field label="Bot name (shown to customers)" value="Vaani — TCC AI"/>
+              <Field label="Bot avatar" value="V (default)"/>
+              <Field label="Greeting (English)" value="Hi! I'm Vaani from The Consulting Crew. How can I help with your GST/ITR/compliance today?"/>
+              <Field label="Greeting (Hindi)" value="Namaste! Main Vaani hoon — TCC ki AI assistant. Aaj main aapki kya help kar sakti hu?"/>
+              <Field label="Tone" value="Warm + Professional"/>
+              <Field label="Off-hours auto-reply" value="Office band hai. Kal subah 10 baje team reply karegi."/>
+            </div>
+          )}
+          {tab==="channels" && (
+            <div style={{display:"flex",flexDirection:"column",gap:14}}>
+              {[
+                ["WhatsApp Business API · +91 93521 15498","#10B981","Active",true,"Primary number · 1,002 chats this month"],
+                ["Website widget · consultingcrew.in","#4F46E5","Active",true,"234 chats this month"],
+                ["Instagram DM","#EC4899","Not connected",false,"Available on Pro plan"],
+                ["Facebook Messenger","#3B82F6","Not connected",false,"Available on Pro plan"],
+              ].map(([n,c,s,on,d],i)=>(
+                <div key={i} className="card" style={{padding:14,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                  <div style={{display:"flex",alignItems:"center",gap:12}}>
+                    <span style={{width:10,height:10,borderRadius:"50%",background:c}}/>
+                    <div>
+                      <div style={{fontWeight:700,fontSize:13.5}}>{n}</div>
+                      <div style={{fontSize:11.5,color:"var(--text-3)"}}>{d}</div>
+                    </div>
+                  </div>
+                  <span className={`badge ${on?"b-ok":"b-mute"}`}>{s}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {tab==="team" && (
+            <div>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
+                <div style={{fontSize:13.5,color:"var(--text-2)"}}>3 of 3 seats used on Growth plan</div>
+                <button className="btn btn-primary btn-sm">+ Invite teammate</button>
+              </div>
+              <div className="card" style={{overflow:"hidden"}}>
+                <table className="tbl">
+                  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Last active</th></tr></thead>
+                  <tbody>
+                    {[
+                      ["Ashish Sharma","ashish@consultingcrew.in","Owner","Now"],
+                      ["Vikram Mehta","vikram@consultingcrew.in","Manager","2 min ago"],
+                      ["Pooja Singh","pooja@consultingcrew.in","Agent","17 min ago"],
+                    ].map((r,i)=>(
+                      <tr key={i}><td style={{fontWeight:600}}>{r[0]}</td><td style={{color:"var(--text-2)"}}>{r[1]}</td><td><span className="badge b-mute">{r[2]}</span></td><td style={{color:"var(--text-3)"}}>{r[3]}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+          {tab==="safety" && (
+            <div style={{display:"flex",flexDirection:"column",gap:14,maxWidth:640}}>
+              <div style={{padding:"14px 16px",background:"#FEF3C7",border:"1px solid #FDE68A",borderRadius:10,fontSize:13,color:"#92400E"}}>
+                <b>Why this matters:</b> AI guardrails prevent your bot from quoting wrong GST rates, making price commitments, or giving medical/legal advice without your approval.
+              </div>
+              <Toggle label="Confidence threshold" value="≥ 0.80 (escalate below this)"/>
+              <Toggle label="Owner approval for price answers" value="On — bot collects info, owner replies"/>
+              <Toggle label="No legal advice guardrail" value="On — escalate immediately"/>
+              <Toggle label="No medical diagnosis guardrail" value="On — escalate immediately"/>
+              <Toggle label="Refuse to invent figures" value="On — bot says 'I don't know, let me check'"/>
+              <Toggle label="Owner WhatsApp notification on escalation" value="+91 93521 15498"/>
+            </div>
+          )}
+          {tab==="billing" && (
+            <div style={{maxWidth:640}}>
+              <div className="card" style={{padding:18,marginBottom:14,background:"var(--brand-soft)",border:"1px solid #DDD6FE"}}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                  <div>
+                    <div style={{fontSize:11.5,fontWeight:700,color:"var(--brand)",letterSpacing:"0.05em",textTransform:"uppercase"}}>Current plan</div>
+                    <div className="display" style={{fontSize:22,fontWeight:800,color:"var(--text)",marginTop:4}}>Growth · ₹2,499/mo</div>
+                    <div style={{fontSize:12,color:"var(--text-3)",marginTop:2}}>Renews 1 May 2026 · GST invoice auto-generated</div>
+                  </div>
+                  <button className="btn btn-primary btn-sm">Upgrade to Pro</button>
+                </div>
+              </div>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+                <Field label="Conversations used" value="1,284 / 2,000"/>
+                <Field label="Meta msg fee (this month)" value="₹2,847 (at Meta rate · no markup)"/>
+                <Field label="Payment method" value="UPI · pooja@oksbi"/>
+                <Field label="Last invoice" value="INV-2026-0417 · ₹2,499 + GST"/>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Field = ({label, value}) => (
+  <div>
+    <div style={{fontSize:11,fontWeight:700,color:"var(--text-3)",letterSpacing:"0.05em",textTransform:"uppercase",marginBottom:5}}>{label}</div>
+    <div className="card" style={{padding:"9px 12px",fontSize:13.5,background:"var(--paper-2)"}}>{value}</div>
+  </div>
+);
+
+const Toggle = ({label,value}) => (
+  <div className="card" style={{padding:"12px 14px",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+    <div>
+      <div style={{fontWeight:600,fontSize:13.5}}>{label}</div>
+      <div style={{fontSize:11.5,color:"var(--text-3)",marginTop:2}}>{value}</div>
+    </div>
+    <div style={{width:36,height:20,borderRadius:10,background:"var(--accent)",position:"relative"}}>
+      <div style={{position:"absolute",top:2,right:2,width:16,height:16,borderRadius:"50%",background:"#fff"}}/>
+    </div>
+  </div>
+);
+
+// ─── FOOTER ──────────────────────────────────────────────────────────────────
+const Footer = () => (
+  <footer style={{background:"var(--ink)",color:"rgba(255,255,255,0.55)",padding:"48px 16px 24px"}}>
+    <div className="max-w-7xl mx-auto">
+      <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr 1fr 1fr",gap:32,marginBottom:32}}>
+        <div>
+          <div className="display" style={{display:"flex",alignItems:"center",gap:8,color:"#fff",fontWeight:800,fontSize:18,marginBottom:10}}>
+            <div style={{width:30,height:30,borderRadius:8,background:"linear-gradient(135deg,#4F46E5,#10B981)",display:"flex",alignItems:"center",justifyContent:"center"}}>V</div>
+            Vaani AI <span style={{fontSize:11,color:"#10B981",background:"rgba(16,185,129,0.15)",padding:"2px 7px",borderRadius:6}}>PRO</span>
+          </div>
+          <p style={{fontSize:13,lineHeight:1.65,maxWidth:300,marginBottom:14}}>WhatsApp-native AI control center for Indian SMBs. Flat INR pricing. DPDP-aligned. 15 minutes to live.</p>
+          <p style={{fontSize:11.5,lineHeight:1.7,color:"rgba(255,255,255,0.4)"}}>Operated by Paise Ki Pathshala Pvt Ltd<br/>CIN U69200RJ2026PTC111856<br/>GSTIN 08ABJCP7313N1ZD</p>
+        </div>
+        {[
+          ["Product",[["Templates","#/templates"],["Pricing","#/pricing"],["Security","#/security"],["Dashboard","#/dashboard"]]],
+          ["Resources",[["WhatsApp setup","#"],["Vertical guides","#"],["API docs","#"],["Changelog","#"]]],
+          ["Company",[["About","#"],["Blog","#"],["Contact","mailto:info@consultingcrew.in"],["Careers","#"]]],
+          ["Legal",[["Privacy","/privacy.html"],["Terms","/terms.html"],["Refund","/terms.html#6-refunds"],["DPDP grievance","mailto:grievance@vaani.ai"]]],
+        ].map(([cat,links])=>(
+          <div key={cat}>
+            <div style={{color:"#fff",fontWeight:700,marginBottom:12,fontSize:13}}>{cat}</div>
+            {links.map(([l,h])=>(
+              <a key={l} href={h} style={{fontSize:13,marginBottom:8,display:"block",color:"inherit",textDecoration:"none"}}>{l}</a>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",paddingTop:18,marginBottom:14,display:"flex",flexWrap:"wrap",gap:10,alignItems:"center",justifyContent:"center"}}>
+        <span className="trust-pill" style={{background:"rgba(16,185,129,0.12)",border:"1px solid rgba(16,185,129,0.3)",color:"#86efac"}}>🔒 TLS 1.3</span>
+        <span className="trust-pill" style={{background:"rgba(79,70,229,0.16)",border:"1px solid rgba(99,102,241,0.4)",color:"#C7D2FE"}}>🛡️ AES-GCM at rest</span>
+        <span className="trust-pill" style={{background:"rgba(245,158,11,0.14)",border:"1px solid rgba(245,158,11,0.35)",color:"#FCD34D"}}>🇮🇳 DPDP 2023</span>
+        <span className="trust-pill" style={{background:"rgba(255,255,255,0.06)",border:"1px solid rgba(255,255,255,0.15)",color:"rgba(255,255,255,0.78)"}}>📞 +91 93521 15498</span>
+      </div>
+
+      <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",paddingTop:16,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8,alignItems:"center"}}>
+        <span style={{fontSize:12}}>© 2026 Vaani AI Pro — The Consulting Crew, Jaipur</span>
+        <span style={{fontSize:12}}>info@consultingcrew.in · v2.0 Apr 2026</span>
+      </div>
+    </div>
+  </footer>
+);
+
+// ─── APP ROOT ────────────────────────────────────────────────────────────────
 const App = () => {
   const [page, setPage] = useState("/");
   const [session, setSession] = useState(null);
@@ -1169,14 +1907,14 @@ const App = () => {
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
 
-  // Auth-ready stub: subscribe to session changes. Backend wiring (Firebase / etc.)
-  // plugs in later by replacing window.VaaniAuth.signInWith* implementations.
   useEffect(() => {
     if (!window.VaaniAuth) return;
     let unsub = () => {};
-    window.VaaniAuth.init().then(() => {
-      unsub = window.VaaniAuth.onChange(s => setSession(s));
-    });
+    try {
+      window.VaaniAuth.init().then(() => {
+        unsub = window.VaaniAuth.onChange(s => setSession(s));
+      });
+    } catch(e) {}
     return () => unsub();
   }, []);
 
@@ -1184,10 +1922,22 @@ const App = () => {
     <div>
       <Nav page={page} setPage={navigateTo}/>
       {page==="/" && <Landing setPage={navigateTo}/>}
-      {page==="/admin" && <AdminDashboard/>}
-      {page==="/business" && <BusinessPortal/>}
-      {page==="/widget" && <ChatWidgetPage/>}
-      {page==="/control-center" && <ControlCenter/>}
+      {page==="/pricing" && <PricingPage setPage={navigateTo}/>}
+      {page==="/templates" && <TemplatesPage setPage={navigateTo}/>}
+      {page==="/security" && <SecurityPage/>}
+      {page==="/dashboard" && <DashboardShell/>}
+      {/* Legacy routes for backward compat */}
+      {page==="/business" && <DashboardShell/>}
+      {page==="/admin" && <DashboardShell/>}
+      {page==="/widget" && <TemplatesPage setPage={navigateTo}/>}
+      {page==="/control-center" && <DashboardShell/>}
+
+      {/* Floating WhatsApp button (visible on marketing pages) */}
+      {(page==="/" || page==="/pricing" || page==="/templates" || page==="/security") && (
+        <a href="https://wa.me/919352115498?text=Hi%20Vaani%20demo" target="_blank" rel="noopener noreferrer" className="float-btn" title="Chat on WhatsApp">
+          💬
+        </a>
+      )}
     </div>
   );
 };
