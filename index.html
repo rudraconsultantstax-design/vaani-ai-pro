@@ -222,7 +222,7 @@
   <main style="max-width:48rem;margin:3rem auto;padding:0 1.25rem">
     <h1>वाणी AI Pro — Business Chat Assistant</h1>
     <p>वाणी के chat widget में GST, pricing और business enquiries के sample questions आज़माएँ। Personal consultation के लिए The Consulting Crew से सीधे संपर्क करें।</p>
-    <p><a href="https://www.theconsultingcrew.in/contact">Contact The Consulting Crew</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></p>
+    <p><a href="#/widget">वाणी chat demo खोलें</a> · <a href="https://www.theconsultingcrew.in/contact">Contact The Consulting Crew</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms of service</a></p>
   </main>
 </div>
 
@@ -267,9 +267,9 @@ const Nav = ({ page, setPage }) => {
               style={{color: page===l.hash ? "#7C3AED" : "#6B7280", borderBottom: page===l.hash?"2px solid #7C3AED":"2px solid transparent", paddingBottom:2}}
             >{l.label}</button>
           ))}
-          <button onClick={()=>setPage("/business")} style={{background:"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",borderRadius:8,padding:"8px 18px",fontSize:13,fontWeight:600,boxShadow:"0 4px 16px rgba(124,58,237,0.35)"}}>
-            Free में शुरू करें
-          </button>
+          <a href="https://www.theconsultingcrew.in/contact" style={{background:"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",borderRadius:8,padding:"8px 18px",fontSize:13,fontWeight:600,boxShadow:"0 4px 16px rgba(124,58,237,0.35)"}}>
+            TCC से बात करें
+          </a>
         </div>
         <button className="md:hidden" onClick={()=>setMobileOpen(!mobileOpen)}><Icon name="menu" size={22}/></button>
       </div>
@@ -300,11 +300,6 @@ const Landing = ({ setPage }) => {
     { name:"Pro", price:2499, features:["10 AI Agents","25,000 messages/mo","Advanced Analytics","CRM Integration","Booking System","Dedicated Manager"], badge:"Most Popular" },
     { name:"Enterprise", price:4999, features:["Unlimited Agents","Unlimited messages","Custom AI Training","API Access","White Label","24/7 Phone Support"], badge:"" },
   ];
-  const testimonials = [
-    { name:"Ramesh Agarwal", biz:"TCC GST Services, Jaipur", text:"Vaani se hamare leads 3x ho gayi. Din mein 50-60 inquiries handle ho jaati hain bina kisi ke.", stars:5 },
-    { name:"Priya Sharma", biz:"Sharma Realty, Vaishali Nagar", text:"Clients ko midnight mein bhi property details mil jaati hai. Conversions 40% badh gayi!", stars:5 },
-    { name:"Dr. Sunil Gupta", biz:"Gupta Clinic, Malviya Nagar", text:"Appointment booking automatic ho gayi. Staff ko ab sirf treatment pe focus karna hai.", stars:5 },
-  ];
   return (
     <div>
       {/* HERO */}
@@ -325,20 +320,12 @@ const Landing = ({ setPage }) => {
               वाणी के chat widget में GST, pricing और business enquiries के sample questions आज़माएँ। Personal consultation के लिए The Consulting Crew से सीधे संपर्क करें।
             </p>
             <div style={{display:"flex",gap:16,justifyContent:"center",flexWrap:"wrap"}}>
-              <button onClick={()=>setPage("/business")} style={{background:"linear-gradient(135deg,#F59E0B,#D97706)",color:"#1C0A00",borderRadius:12,padding:"14px 32px",fontWeight:700,fontSize:16,boxShadow:"0 8px 32px rgba(245,158,11,0.4)",cursor:"pointer"}}>
-                मुफ़्त में शुरू करें
-              </button>
-              <button onClick={()=>setPage("/widget")} style={{background:"rgba(255,255,255,0.1)",color:"white",border:"1px solid rgba(255,255,255,0.25)",borderRadius:12,padding:"14px 32px",fontWeight:600,fontSize:16,cursor:"pointer",backdropFilter:"blur(8px)"}}>
+              <a href="https://www.theconsultingcrew.in/contact" style={{background:"linear-gradient(135deg,#F59E0B,#D97706)",color:"#1C0A00",borderRadius:12,padding:"14px 32px",fontWeight:700,fontSize:16,boxShadow:"0 8px 32px rgba(245,158,11,0.4)",cursor:"pointer"}}>
+                TCC से बात करें
+              </a>
+              <a href="#/widget" style={{background:"rgba(255,255,255,0.1)",color:"white",border:"1px solid rgba(255,255,255,0.25)",borderRadius:12,padding:"14px 32px",fontWeight:600,fontSize:16,cursor:"pointer",backdropFilter:"blur(8px)"}}>
                 Chat Widget खोलें
-              </button>
-            </div>
-            <div style={{marginTop:48,display:"flex",gap:32,justifyContent:"center",flexWrap:"wrap"}}>
-              {[["200+","Businesses"],["50L+","Messages Sent"],["4.9★","Rating"],["24/7","Uptime"]].map(([n,l])=>(
-                <div key={l} style={{textAlign:"center"}}>
-                  <div className="display" style={{fontSize:28,fontWeight:900,color:"#F59E0B"}}>{n}</div>
-                  <div style={{fontSize:12,color:"rgba(255,255,255,0.5)",marginTop:2}}>{l}</div>
-                </div>
-              ))}
+              </a>
             </div>
           </div>
         </div>
@@ -371,7 +358,7 @@ const Landing = ({ setPage }) => {
           <div style={{textAlign:"center",marginBottom:56}}>
             <div style={{fontSize:13,color:"#F59E0B",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>TRANSPARENT PRICING</div>
             <h2 className="display" style={{fontSize:"clamp(1.8rem,4vw,2.8rem)",fontWeight:800,color:"#0F0A1E"}}>Plans जो आपके <span style={{color:"#7C3AED"}}>Budget में हों</span></h2>
-            <p style={{color:"#6B7280",marginTop:8}}>कोई hidden charges नहीं। जब चाहो upgrade या cancel करो।</p>
+            <p style={{color:"#6B7280",marginTop:8}}>Demo में दिखाए गए plan की उपलब्धता और अपने business का scope जानने के लिए टीम से संपर्क करें।</p>
           </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:20,alignItems:"center"}}>
             {pricing.map((p,i)=>(
@@ -388,34 +375,22 @@ const Landing = ({ setPage }) => {
                     <span style={{fontSize:13,color:p.badge?"rgba(255,255,255,0.85)":"#374151"}}>{f}</span>
                   </div>
                 ))}
-                <button onClick={()=>setPage("/business")} style={{width:"100%",marginTop:20,padding:"10px",borderRadius:10,fontWeight:700,fontSize:13,cursor:"pointer",background:p.badge?"rgba(255,255,255,0.2)":"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",border:p.badge?"1px solid rgba(255,255,255,0.3)":"none",transition:"opacity 0.2s"}}>
-                  {p.price===0?"मुफ़्त शुरू करें":"शुरू करें →"}
-                </button>
+                <a href={p.price === 0 ? "#/widget" : "https://www.theconsultingcrew.in/contact"} style={{display:"block",textAlign:"center",width:"100%",marginTop:20,padding:"10px",borderRadius:10,fontWeight:700,fontSize:13,cursor:"pointer",background:p.badge?"rgba(255,255,255,0.2)":"linear-gradient(135deg,#7C3AED,#5B21B6)",color:"white",border:p.badge?"1px solid rgba(255,255,255,0.3)":"none",transition:"opacity 0.2s"}}>
+                  {p.price === 0 ? "मुफ़्त demo आज़माएँ" : "इस plan के बारे में पूछें"}
+                </a>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section style={{padding:"80px 16px",background:"white"}}>
-        <div className="max-w-5xl mx-auto">
-          <div style={{textAlign:"center",marginBottom:48}}>
-            <div style={{fontSize:13,color:"#7C3AED",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>REAL BUSINESSES, REAL RESULTS</div>
-            <h2 className="display" style={{fontSize:"clamp(1.6rem,3.5vw,2.4rem)",fontWeight:800}}>Jaipur ke Businesses की <span style={{color:"#F59E0B"}}>Success Stories</span></h2>
-          </div>
-          <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(280px,1fr))",gap:24}}>
-            {testimonials.map((t,i)=>(
-              <div key={i} className="card-hover" style={{background:"#FAFAFE",border:"1px solid #EDE9FE",borderRadius:16,padding:28}}>
-                <div style={{marginBottom:12}}>{"⭐".repeat(t.stars)}</div>
-                <p className="hindi" style={{color:"#374151",lineHeight:1.7,marginBottom:16,fontSize:14}}>"{t.text}"</p>
-                <div>
-                  <div style={{fontWeight:700,color:"#0F0A1E",fontSize:14}}>{t.name}</div>
-                  <div style={{fontSize:12,color:"#7C3AED"}}>{t.biz}</div>
-                </div>
-              </div>
-            ))}
-          </div>
+      <section aria-labelledby="demo-questions" style={{padding:"72px 16px",background:"white"}}>
+        <div className="max-w-3xl mx-auto">
+          <h2 id="demo-questions" className="display" style={{fontSize:"2rem",fontWeight:800}}>वाणी demo में क्या पूछ सकते हैं?</h2>
+          <h3 style={{marginTop:24,fontWeight:700}}>Compliance और pricing के सवाल कैसे देखें?</h3>
+          <p>Chat Widget खोलें और “GSTR-3B due date?” या “Pricing plans” चुनें। अपने business की filing date या fees की पुष्टि के लिए TCC की टीम से बात करें।</p>
+          <h3 style={{marginTop:24,fontWeight:700}}>Business enquiry कहाँ भेजें?</h3>
+          <p><a href="https://www.theconsultingcrew.in/contact" style={{color:"#5B21B6",textDecoration:"underline"}}>TCC contact page</a> पर अपनी service, शहर और ज़रूरत बताएं। आप वहाँ WhatsApp, phone या enquiry form चुन सकते हैं।</p>
         </div>
       </section>
 
@@ -423,12 +398,12 @@ const Landing = ({ setPage }) => {
       <section style={{padding:"72px 16px",background:"linear-gradient(135deg,#0F0A1E,#3B1A72)"}}>
         <div style={{textAlign:"center",maxWidth:600,margin:"0 auto"}}>
           <h2 className="display" style={{fontSize:"clamp(1.8rem,4vw,2.8rem)",fontWeight:900,color:"white",marginBottom:16}}>
-            अभी शुरू करें, <span style={{color:"#F59E0B"}}>मुफ़्त में</span>
+            अपने business के लिए <span style={{color:"#F59E0B"}}>वाणी पर बात करें</span>
           </h2>
-          <p className="hindi" style={{color:"rgba(255,255,255,0.6)",marginBottom:32,fontSize:16}}>Credit card की ज़रूरत नहीं। 5 मिनट में setup।</p>
-          <button onClick={()=>setPage("/business")} style={{background:"linear-gradient(135deg,#F59E0B,#D97706)",color:"#1C0A00",borderRadius:12,padding:"16px 40px",fontWeight:800,fontSize:17,boxShadow:"0 8px 40px rgba(245,158,11,0.5)",cursor:"pointer"}}>
-            Free Trial शुरू करें
-          </button>
+          <p className="hindi" style={{color:"rgba(255,255,255,0.6)",marginBottom:32,fontSize:16}}>अपना use case बताएं। टीम आपके सवाल और setup की ज़रूरत समझेगी।</p>
+          <a href="https://www.theconsultingcrew.in/contact" style={{background:"linear-gradient(135deg,#F59E0B,#D97706)",color:"#1C0A00",borderRadius:12,padding:"16px 40px",fontWeight:800,fontSize:17,boxShadow:"0 8px 40px rgba(245,158,11,0.5)",cursor:"pointer"}}>
+            सेटअप के लिए संपर्क करें
+          </a>
         </div>
       </section>
 
@@ -482,7 +457,7 @@ const Landing = ({ setPage }) => {
           </div>
           <div style={{borderTop:"1px solid rgba(255,255,255,0.08)",paddingTop:20,display:"flex",justifyContent:"space-between",flexWrap:"wrap",gap:8,alignItems:"center"}}>
             <span style={{fontSize:12}}>© 2026 वाणी AI Pro — The Consulting Crew, Jaipur</span>
-            <span style={{fontSize:12}}>info@consultingcrew.in | +91 93521 15498 | 0141-4489577</span>
+            <a href="https://www.theconsultingcrew.in/contact" style={{fontSize:12}}>Contact The Consulting Crew, Jaipur</a>
           </div>
           <div style={{textAlign:"center",marginTop:14,fontSize:11,color:"rgba(255,255,255,0.35)",letterSpacing:"0.05em"}}>
             v1.0 Production — Apr 2026
@@ -671,8 +646,8 @@ const AdminDashboard = () => {
           </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(220px,1fr))",gap:14}}>
             {[
-              { title:"TCC Digital Hub", url:"https://portal.theconsultingcrew.in/", color:"#7C3AED" },
-              { title:"Customer Chat", url:"https://vaani-ai-agent.netlify.app/", color:"#06B6D4" },
+              { title:"Client Portal", url:"https://portal.theconsultingcrew.in/", color:"#7C3AED" },
+              { title:"Customer Chat", url:"https://vaani-ai-pro.vercel.app/#/widget", color:"#06B6D4" },
               { title:"Consulting Crew", url:"https://www.theconsultingcrew.in/", color:"#F59E0B" },
               { title:"Paise Ki Pathshala", url:"https://rudraconsultantstax-design.github.io/paise-ki-pathshala/", color:"#22C55E" },
               { title:"Pricing", url:"https://www.theconsultingcrew.in/packages", color:"#EF4444" },
@@ -1115,8 +1090,8 @@ const ChatWidgetPage = () => {
 // ─── CONTROL CENTER ───────────────────────────────────────────────────────────
 const ControlCenter = () => {
   const tiles = [
-    { id:"digital-hub", title:"TCC Digital Hub", desc:"Client portal — compliance calendar, document vault, notices, reports.", url:"https://portal.theconsultingcrew.in/", color:"#7C3AED", accent:"#EDE9FE" },
-    { id:"customer-chat", title:"Customer Chat", desc:"Live Vaani chat agent used by end customers.", url:"https://vaani-ai-agent.netlify.app/", color:"#06B6D4", accent:"#CFFAFE" },
+    { id:"digital-hub", title:"Client Portal", desc:"Client portal — compliance calendar, document vault, notices, reports.", url:"https://portal.theconsultingcrew.in/", color:"#7C3AED", accent:"#EDE9FE" },
+    { id:"customer-chat", title:"Customer Chat", desc:"Try the Vaani business enquiry chat demo.", url:"https://vaani-ai-pro.vercel.app/#/widget", color:"#06B6D4", accent:"#CFFAFE" },
     { id:"consulting-crew", title:"Consulting Crew", desc:"Main TCC website — services, plans, team.", url:"https://www.theconsultingcrew.in/", color:"#F59E0B", accent:"#FEF3C7" },
     { id:"paise-ki-pathshala", title:"Paise Ki Pathshala", desc:"Financial literacy sister brand (EDUCATE — INVEST — GROW).", url:"https://rudraconsultantstax-design.github.io/paise-ki-pathshala/", color:"#22C55E", accent:"#DCFCE7" },
     { id:"pricing", title:"Pricing", desc:"Live launch plans and pricing page.", url:"https://www.theconsultingcrew.in/packages", color:"#EF4444", accent:"#FEE2E2" },
