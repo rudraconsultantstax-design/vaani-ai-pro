@@ -34,6 +34,7 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'DM Sans', sans-serif; background: var(--surface); color: var(--ink); scroll-behavior: smooth; }
+  #features, #pricing { scroll-margin-top: 80px; }
   .hindi { font-family: 'Noto Sans Devanagari', sans-serif; }
   .display { font-family: 'Playfair Display', serif; }
 
@@ -344,7 +345,7 @@ const Landing = ({ setPage }) => {
       </section>
 
       {/* FEATURES */}
-      <section style={{padding:"80px 16px",background:"white"}}>
+      <section id="features" style={{padding:"80px 16px",background:"white"}}>
         <div className="max-w-6xl mx-auto">
           <div style={{textAlign:"center",marginBottom:56}}>
             <div style={{fontSize:13,color:"#7C3AED",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>WHY VAANI AI PRO</div>
@@ -365,7 +366,7 @@ const Landing = ({ setPage }) => {
       </section>
 
       {/* PRICING */}
-      <section style={{padding:"80px 16px",background:"linear-gradient(180deg,#F8F5FF 0%,#EDE9FE 100%)"}}>
+      <section id="pricing" style={{padding:"80px 16px",background:"linear-gradient(180deg,#F8F5FF 0%,#EDE9FE 100%)"}}>
         <div className="max-w-6xl mx-auto">
           <div style={{textAlign:"center",marginBottom:56}}>
             <div style={{fontSize:13,color:"#F59E0B",fontWeight:700,letterSpacing:"0.1em",marginBottom:8}}>TRANSPARENT PRICING</div>
@@ -442,12 +443,12 @@ const Landing = ({ setPage }) => {
             </div>
             {[
               ["Product", [
-                {label:"Features", href:"#/"}, {label:"Pricing", href:"#/"},
-                {label:"Integrations", href:"#/"}, {label:"Changelog", href:"#/"}
+                {label:"Features", href:"#features"}, {label:"Pricing", href:"#pricing"}
               ]],
               ["Company", [
-                {label:"About", href:"#/"}, {label:"Blog", href:"#/"},
-                {label:"Careers", href:"#/"}, {label:"Contact", href:"mailto:info@consultingcrew.in"}
+                {label:"About", href:"https://www.theconsultingcrew.in/about"},
+                {label:"Blog", href:"https://www.theconsultingcrew.in/blog"},
+                {label:"Contact", href:"https://www.theconsultingcrew.in/contact"}
               ]],
               ["Legal", [
                 {label:"Privacy Policy", href:"/privacy.html"},
@@ -1163,24 +1164,30 @@ const ControlCenter = () => {
 
 // ─── APP ROOT ─────────────────────────────────────────────────────────────────
 const App = () => {
-  const [page, setPage] = useState("/");
+  const [route, setRoute] = useState(() => window.location.hash.slice(1) || "/");
+  const landingSection = ["features", "pricing"].includes(route) ? route : null;
+  const page = landingSection ? "/" : route;
   const [session, setSession] = useState(null);
 
   const navigateTo = (hash) => {
     window.location.hash = hash;
-    setPage(hash);
+    setRoute(hash);
     window.scrollTo(0,0);
   };
 
   useEffect(() => {
     const handleHash = () => {
-      const h = window.location.hash.replace("#","") || "/";
-      setPage(h);
+      setRoute(window.location.hash.slice(1) || "/");
     };
     handleHash();
     window.addEventListener("hashchange", handleHash);
     return () => window.removeEventListener("hashchange", handleHash);
   }, []);
+
+  // A direct fragment link can arrive before React creates the requested section.
+  useEffect(() => {
+    if (landingSection) document.getElementById(landingSection)?.scrollIntoView();
+  }, [landingSection]);
 
   // Auth-ready stub: subscribe to session changes. Backend wiring (Firebase / etc.)
   // plugs in later by replacing window.VaaniAuth.signInWith* implementations.
