@@ -147,11 +147,10 @@ export default {
     const message = body.message ?? (last?.role === 'user' ? last.content : '');
     if (typeof message !== 'string' || !message.trim() || message.length > 4000) return respond({ error: 'A message is required (up to 4000 characters)' }, 400);
     const question = message.trim();
+    const answer = answers.lookup(question);
     const key = process.env.OPENROUTER_API_KEY;
-    if (!key) {
-      const answer = answers.lookup(question);
-      return chatReply(answer || answers.contact, answer ? 'faq' : 'contact');
-    }
+    if (answer && (!key || !body.language || body.language === 'Hinglish')) return chatReply(answer, 'faq');
+    if (!key) return chatReply(answers.contact, 'contact');
 
     const messages = [{ role: 'system', content: buildSystemMessage(body.language) },
       ...history.map(m => ({ role: m.role, content: m.content }))];
