@@ -1,14 +1,3 @@
 [build]
-  publish = "."
-  functions = "netlify/functions"
-    command = "echo 'Static site - no build needed'"
-
-[[redirects]]
-  from = "/api/chat"
-  to = "/.netlify/functions/chat"
-  status = 200
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  # The application and its chat endpoint are served by Vercel.
+  ignore = "exit 0"

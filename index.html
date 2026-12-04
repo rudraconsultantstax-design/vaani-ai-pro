@@ -15,6 +15,7 @@
 <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="/sanitizer.js"></script>
+<script src="/chat-replies.js"></script>
 <script src="/secure-storage.js"></script>
 <script src="/data-model.js"></script>
 <script src="/auth.js"></script>
@@ -443,7 +444,7 @@ const Landing = ({ setPage }) => {
               {[
                 {label:"The Consulting Crew", url:"https://www.theconsultingcrew.in/"},
                 {label:"TCC Digital Hub", url:"https://tcc-digital-hub.vercel.app/"},
-                {label:"Paise Ki Pathshala", url:"https://paise-ki-pathshala.netlify.app"},
+                {label:"Paise Ki Pathshala", url:"https://rudraconsultantstax-design.github.io/paise-ki-pathshala/"},
               ].map(l=>(
                 <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" style={{fontSize:13,marginBottom:8,display:"block",color:"inherit",textDecoration:"none"}} className="hover:text-white transition-colors">{l.label}</a>
               ))}
@@ -875,12 +876,6 @@ const ChatWidgetPage = () => {
     "Book consultation",
   ];
 
-  const fallbackReplies = {
-    "GSTR-3B due date?": "GSTR-3B ki due date monthly filers ke liye agle month ki 20 tarikh hai. QRMP filers 22 ya 24 tarikh par file karte hain, state group ke hisaab se.",
-    "Pricing plans": "TCC ke paanch plans hain: Foundation Lite Rs 29,999 per year, Foundation Shield Rs 54,999, Compliance Control Rs 1,14,999, Financial Armour Rs 2,19,999, Governance Suite Rs 2,99,999. Kaunsa scope suit karta hai aapko?",
-    "Digital marketing": "Hum Google Business Profile, Google Ads, Social Media, SEO, website development aur launch campaigns handle karte hain. Pricing project-wise customised hoti hai. Aap kaunsa goal target kar rahe hain?",
-    "Book consultation": "Consultation book karne ke liye neeche Contact The Consulting Crew link kholen. Wahan se team ko apni enquiry bhej sakte hain.",
-  };
 
   const sendMessage = async (text) => {
     const raw = (text || "").toString().trim();
@@ -893,7 +888,7 @@ const ChatWidgetPage = () => {
 
     let replyText = "";
     try {
-      const apiMessages = history.map(m => ({ role: m.from === "user" ? "user" : "assistant", content: m.text }));
+      const apiMessages = history.slice(-10).map(m => ({ role: m.from === "user" ? "user" : "assistant", content: m.text }));
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -905,7 +900,7 @@ const ChatWidgetPage = () => {
       }
     } catch(e) { replyText = ""; }
 
-    if (!replyText) replyText = fallbackReplies[raw] || "Is sawal ka jawab dene ke liye team ki madad chahiye. Neeche Contact The Consulting Crew link se apni enquiry bhejein.";
+    if (!replyText) replyText = window.VaaniChatReplies?.lookup(raw) || window.VaaniChatReplies?.contact || "Contact The Consulting Crew for help.";
 
     const clean = sanitize(replyText);
     setTyping(false);

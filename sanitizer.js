@@ -3,7 +3,7 @@
 // Used by:
 //   - Chat bubble render path (index.html, applied before setState of bot message)
 //   - speechSynthesis utterance path (before new SpeechSynthesisUtterance)
-//   - Server-side response (netlify/functions/chat.js) for defence in depth
+//   - Server-side response (api/chat.mjs) for defence in depth
 //
 // Exposes VaaniSanitizer.sanitize(text) in browser and CommonJS module for Node.
 

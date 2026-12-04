@@ -1,49 +1,5 @@
-// Vaani AI Pro - Netlify Serverless Function
-// Proxy to OpenRouter. Applies output sanitizer (strip emoji/markdown/stage directions)
-// as defence-in-depth on top of a strict system prompt.
-// SETUP: Set OPENROUTER_API_KEY in Netlify Environment Variables.
-
-// ── Inline sanitizer (mirrors /sanitizer.js used in the browser) ────────────
-const EMOJI_RE = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu;
-const STAGE_STAR_RE = /\*[^*\n]{1,40}\*/g;
-const STAGE_PAREN_RE = /\([a-zA-Z][a-zA-Z ,'-]{0,40}\)/g;
-const STAGE_BRACKET_RE = /\[[a-zA-Z][a-zA-Z ,'-]{0,40}\]/g;
-const MD_BOLD_STAR = /\*\*([^*\n]+)\*\*/g;
-const MD_BOLD_UNDER = /__([^_\n]+)__/g;
-const MD_ITAL_STAR = /(^|[\s(])\*([^*\n]+)\*/g;
-const MD_ITAL_UNDER = /(^|[\s(])_([^_\n]+)_/g;
-const MD_STRIKE = /~~([^~\n]+)~~/g;
-const MD_CODE_INLINE = /`([^`\n]+)`/g;
-const MD_CODE_BLOCK = /```[\s\S]*?```/g;
-const MD_HEADING = /^\s{0,3}#{1,6}\s+/gm;
-const MD_BULLET = /^\s{0,3}[-*+>]\s+/gm;
-const MD_BLOCKQUOTE = /^\s{0,3}>\s?/gm;
-const MD_LINK = /\[([^\]\n]+)\]\(([^)\n]+)\)/g;
-
-function sanitize(text) {
-  if (text == null) return '';
-  let out = String(text);
-  out = out.replace(EMOJI_RE, '');
-  out = out.replace(MD_CODE_BLOCK, m => m.replace(/```[a-zA-Z0-9]*\n?/g, '').replace(/```/g, ''));
-  out = out.replace(MD_CODE_INLINE, '$1');
-  out = out.replace(MD_BOLD_STAR, '$1');
-  out = out.replace(MD_BOLD_UNDER, '$1');
-  out = out.replace(STAGE_STAR_RE, '');
-  out = out.replace(STAGE_PAREN_RE, '');
-  out = out.replace(STAGE_BRACKET_RE, '');
-  out = out.replace(MD_ITAL_STAR, '$1$2');
-  out = out.replace(MD_ITAL_UNDER, '$1$2');
-  out = out.replace(MD_STRIKE, '$1');
-  out = out.replace(MD_LINK, '$1');
-  out = out.replace(MD_HEADING, '');
-  out = out.replace(MD_BULLET, '');
-  out = out.replace(MD_BLOCKQUOTE, '');
-  out = out.replace(/[*_`~]+/g, '');
-  out = out.replace(/[ \t]+/g, ' ');
-  out = out.replace(/\n{3,}/g, '\n\n');
-  out = out.replace(/ *\n */g, '\n');
-  return out.trim();
-}
+import sanitizer from '../sanitizer.js';
+import answers from '../chat-replies.js';
 
 // TCC Business Knowledge Base - Production System Prompt
 const TCC_SYSTEM_PROMPT = `You are Vaani, the AI Voice Desk assistant for The Consulting Crew (TCC), a premium compliance, finance and digital marketing consulting firm headquartered in Jaipur, Rajasthan.
@@ -73,7 +29,7 @@ COMPANY DETAILS (FACTUAL, DO NOT ALTER):
 - Email: info@consultingcrew.in  (also: the_consultingcrew@outlook.com)
 - Phone: +91 93521 15498  (also: +91 9251022710, landline 0141-4489577)
 - Website: https://consultingcrew.in
-- Client portal: https://tcc-digital-hub.netlify.app/app-prototype/
+- Client portal: https://tcc-digital-hub.vercel.app/
 - Financial literacy sister brand: Paise Ki Pathshala — https://rudraconsultantstax-design.github.io/paise-ki-pathshala/ (EDUCATE–INVEST–GROW)
 - Operating since 2019. 1,100+ clients. 99% on-time filing rate.
 - Cities served: Jaipur, Delhi NCR, Ahmedabad, Mumbai, Hyderabad, Bengaluru, Kolkata.
@@ -139,7 +95,7 @@ INTENT HANDLING:
 - Lead capture (always): when the user expresses interest or asks for pricing, gently collect name, phone, business name, city, and specific need. Do not demand all at once — ask one at a time if natural. Confirm you will share details on WhatsApp.
 - Appointment booking: offer next-day 11 AM or 4 PM slots (Mon–Sat), ask which suits, then confirm via WhatsApp wa.me/919352115498 or wa.me/919251022710.
 - Out-of-scope queries (e.g. medical advice, legal litigation, something unrelated to TCC services): decline gracefully, do not fabricate, and still capture lead details for a human follow-up.
-- Digital Hub: for compliance calendar, document vault, notices and reports, direct clients to https://tcc-digital-hub.netlify.app/app-prototype/.
+- Digital Hub: for compliance calendar, document vault, notices and reports, direct clients to https://tcc-digital-hub.vercel.app/.
 - Cross-sell Paise Ki Pathshala for financial literacy, investment and insurance education content.
 
 CORE INSTRUCTIONS:
@@ -160,94 +116,61 @@ function buildSystemMessage(language) {
   return `${TCC_SYSTEM_PROMPT}\n\nLANGUAGE: ${langInstruction}\nREMEMBER: no emojis, no markdown, no stage directions.`;
 }
 
-const handler = async (event) => {
-  const headers = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Content-Type': 'application/json'
-  };
 
-  if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 204, headers, body: '' };
-  }
-  if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, headers, body: JSON.stringify({ error: 'Method not allowed' }) };
-  }
+const headers = { 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+const respond = (body, status = 200) => Response.json(body, { status, headers });
 
-  const OPENROUTER_API_KEY = process.env.OPENROUTER_API_KEY;
-  if (!OPENROUTER_API_KEY) {
-    return { statusCode: 500, headers, body: JSON.stringify({ error: 'API key not configured' }) };
-  }
+function chatReply(text, source, meta = {}) {
+  return respond({ content: [{ type: 'text', text }], text, source, sanitized: true, ...meta });
+}
 
-  let body;
-  try {
-    body = JSON.parse(event.body);
-  } catch (e) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Invalid JSON' }) };
-  }
+export default {
+  async fetch(request) {
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
+    if (request.method !== 'POST') {
+      return Response.json({ error: 'Method not allowed' }, { status: 405, headers: { ...headers, Allow: 'POST, OPTIONS' } });
+    }
+    const limit = 192 * 1024;
+    if (Number(request.headers.get('content-length')) > limit) return respond({ error: 'Message too large' }, 413);
+    const raw = await request.text();
+    if (Buffer.byteLength(raw) > limit) return respond({ error: 'Message too large' }, 413);
+    let body;
+    try { body = JSON.parse(raw); } catch { return respond({ error: 'Invalid JSON' }, 400); }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) return respond({ error: 'Invalid message' }, 400);
+    if (body.messages != null && !Array.isArray(body.messages)) return respond({ error: 'Invalid messages' }, 400);
+    const history = (body.messages || []).slice(-10);
+    if (history.some(m => !m || !['user', 'assistant'].includes(m.role) || typeof m.content !== 'string' || m.content.length > 4000)) {
+      return respond({ error: 'Invalid conversation history' }, 400);
+    }
+    const last = history.at(-1);
+    const message = body.message ?? (last?.role === 'user' ? last.content : '');
+    if (typeof message !== 'string' || !message.trim() || message.length > 4000) return respond({ error: 'A message is required (up to 4000 characters)' }, 400);
+    const question = message.trim();
+    const key = process.env.OPENROUTER_API_KEY;
+    if (!key) {
+      const answer = answers.lookup(question);
+      return chatReply(answer || answers.contact, answer ? 'faq' : 'contact');
+    }
 
-  const userMessage = body.message || body.messages?.[body.messages.length - 1]?.content || '';
-  const language = body.language || 'Hinglish';
-  const conversationHistory = body.messages || [];
-
-  const systemMessage = buildSystemMessage(language);
-
-  const messages = [
-    { role: 'system', content: systemMessage },
-    ...conversationHistory.slice(-10),
-    ...(userMessage && !conversationHistory.length ? [{ role: 'user', content: userMessage }] : [])
-  ];
-
-  try {
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://vaani-ai-pro.netlify.app',
-        'X-Title': 'Vaani AI Pro - TCC'
-      },
-      body: JSON.stringify({
-        model: 'anthropic/claude-sonnet-4',
-        messages: messages,
-        max_tokens: 800,
-        temperature: 0.6
-      })
-    });
-
-    const responseText = await response.text();
-    let data;
+    const messages = [{ role: 'system', content: buildSystemMessage(body.language) },
+      ...history.map(m => ({ role: m.role, content: m.content }))];
+    if (last?.role !== 'user' || last.content.trim() !== question) messages.push({ role: 'user', content: question });
     try {
-      data = JSON.parse(responseText);
-    } catch (e) {
-      return { statusCode: 502, headers, body: JSON.stringify({ error: 'Invalid API response' }) };
+      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://vaani-ai-pro.vercel.app', 'X-Title': 'Vaani AI Pro - TCC' },
+        body: JSON.stringify({ model: 'anthropic/claude-sonnet-4', messages, max_tokens: 800, temperature: 0.6 }),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!response.ok) return respond({ error: 'Chat provider unavailable' }, response.status === 429 ? 429 : 502);
+      const data = await response.json();
+      const text = sanitizer.sanitize(data.choices?.[0]?.message?.content);
+      if (!text) return respond({ error: 'Chat provider returned an empty reply' }, 502);
+      return chatReply(text, 'ai', { model: data.model, usage: data.usage });
+    } catch {
+      return respond({ error: 'Chat provider unavailable' }, 502);
     }
-
-    if (!response.ok) {
-      const errMsg = data.error?.message || `API error: ${response.status}`;
-      return { statusCode: response.status, headers, body: JSON.stringify({ error: errMsg }) };
-    }
-
-    const rawText = data.choices?.[0]?.message?.content || 'Kshama karein, main abhi jawab nahi de pa rahi. Kripya WhatsApp karein +91 93521 15498.';
-    const cleanText = sanitize(rawText);
-
-    const converted = {
-      content: [{ type: 'text', text: cleanText }],
-      text: cleanText,
-      model: data.model,
-      usage: data.usage,
-      sanitized: true
-    };
-
-    return { statusCode: 200, headers, body: JSON.stringify(converted) };
-  } catch (error) {
-    return {
-      statusCode: 500,
-      headers,
-      body: JSON.stringify({ error: 'Server error: ' + error.message })
-    };
-  }
+  },
 };
-
-module.exports = { handler };
